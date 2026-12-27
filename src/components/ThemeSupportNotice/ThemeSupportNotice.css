@@ -1,0 +1,70 @@
+.theme-support-notice {
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 0;
+  overflow: visible;
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.2);
+}
+
+.theme-support-notice::backdrop {
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(3px);
+}
+
+.theme-support-notice__content {
+  padding: clamp(1.5rem, 5vw, 2rem);
+}
+
+.theme-support-notice__eyebrow {
+  color: hsl(var(--primary));
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.theme-support-notice h2 {
+  margin: 0.6rem 0;
+  font-size: clamp(1.2rem, 4vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.theme-support-notice p {
+  margin: 0 0 1.4rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.theme-support-notice__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.theme-support-notice__choices button {
+  display: inline-flex;
+  min-width: 7rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.theme-support-notice__choices svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.portfolio-theme.dark .theme-support-notice {
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-support-notice::backdrop {
+    backdrop-filter: none;
+  }
+}

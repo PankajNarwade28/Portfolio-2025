@@ -21,6 +21,7 @@ import MyTech from "./components/Admin/Component/Tech/MyTech";
 import LoadingAnimation from "./components/LoadingAnimation/LoadingAnimation";
 import MyProjects from "./components/Admin/Component/Projects/MyProjects";
 import MyLinks from "./components/Admin/Component/Links/MyLinks";
+import ThemeSupportNotice from "./components/ThemeSupportNotice/ThemeSupportNotice";
 
 
 const API_BASE = process.env.REACT_APP_API_URL;
@@ -84,6 +85,7 @@ const AppRoutes = () => {
           path="/"
           element={
             <div className="data-scroll-container">
+              <ThemeSupportNotice />
               <Navbar />
               <div>
                 <Hero />
