@@ -525,14 +525,16 @@
 
   #Home .action-buttons {
     width: min(100%, 22rem);
+    margin-inline: auto;
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
   }
 
   #Home .hero-work-button,
   #Home .hero-contact-button,
   #Home .hero-admin-button {
     width: 100%;
+    justify-content: center;
   }
 
   #Home .image-container {

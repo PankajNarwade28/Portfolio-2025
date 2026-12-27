@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { FaGithub, FaLink } from "react-icons/fa"; 
+import { Check, ClipboardList, RefreshCw } from "lucide-react";
 
 const ProjectCard = ({
   title,
@@ -33,15 +34,19 @@ const ProjectCard = ({
   const getStatusIcon = (status) => {
     switch (status?.toLowerCase()) {
       case "completed":
-        return "✅";
+        return Check;
       case "in-progress":
-        return "🔄";
+        return RefreshCw;
       case "planning":
-        return "📋";
+        return ClipboardList;
       default:
-        return "✅";
+        return Check;
     }
   };
+  const StatusIcon = getStatusIcon(status);
+  const statusLabel = (status || "completed")
+    .replace(/-/g, " ")
+    .replace(/\b\w/g, (character) => character.toUpperCase());
 
   return (
     <div
@@ -112,8 +117,12 @@ const ProjectCard = ({
               <span
                 className="status-indicator"
                 style={{ backgroundColor: getStatusColor(status) }}
+                role="img"
+                tabIndex={0}
+                aria-label={`Status: ${statusLabel}`}
+                data-tooltip={statusLabel}
               >
-                {getStatusIcon(status)}
+                <StatusIcon size={12} strokeWidth={2.5} aria-hidden="true" />
               </span>
             </div>
           </div>

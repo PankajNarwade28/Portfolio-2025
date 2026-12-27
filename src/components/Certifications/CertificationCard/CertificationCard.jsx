@@ -1,4 +1,5 @@
 import React, { useState } from "react"; 
+import { Award, BadgeCheck, ScrollText } from "lucide-react";
 
 const CertificationCard = ({ certification, onViewCertificate }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -15,14 +16,18 @@ const CertificationCard = ({ certification, onViewCertificate }) => {
   };
 
   const getTypeIcon = (type) => {
-    if (!type) return '📜';
+    if (!type) return ScrollText;
     const lowerType = type.toLowerCase();
     switch(lowerType) {
-      case 'professional': return '🏆';
-      case 'certification': return '📜'; 
-      default: return '📜';
+      case 'professional': return Award;
+      case 'certification': return BadgeCheck;
+      default: return ScrollText;
     }
   };
+  const TypeIcon = getTypeIcon(certification.type);
+  const typeLabel = certification.type
+    ? certification.type.charAt(0).toUpperCase() + certification.type.slice(1)
+    : "Certification";
 
   return (
     <div 
@@ -62,8 +67,12 @@ const CertificationCard = ({ certification, onViewCertificate }) => {
           <span 
             className="status-badge" 
             style={{ backgroundColor: getTypeColor(certification.type) }}
+            role="img"
+            tabIndex={0}
+            aria-label={`${typeLabel} credential`}
+            data-tooltip={typeLabel}
           >
-            {getTypeIcon(certification.type)}
+            <TypeIcon size={16} strokeWidth={2.2} aria-hidden="true" />
           </span>
         </div>
 
@@ -73,8 +82,10 @@ const CertificationCard = ({ certification, onViewCertificate }) => {
               className="cert-type-badge" 
               style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)' }}
             >
-              <span className="type-icon">{getTypeIcon(certification.type)}</span>
-              <span className="type-text">{certification.type ? certification.type.charAt(0).toUpperCase() + certification.type.slice(1) : ''}</span>
+              <span className="type-icon">
+                <TypeIcon size={14} strokeWidth={2.2} aria-hidden="true" />
+              </span>
+              <span className="type-text">{certification.type ? typeLabel : ""}</span>
             </span>
           </div>
 

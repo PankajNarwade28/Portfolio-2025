@@ -283,15 +283,45 @@
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
-  display: inline-block;
+  display: inline-flex;
   width: 28px;
   height: 28px;
+  align-items: center;
+  justify-content: center;
   border-radius: 50%;
-  text-align: center;
-  line-height: 28px;
-  font-size: 1rem;
   box-shadow: 0 0 10px rgba(0,0,0,0.5);
   z-index: 10;
+}
+
+.status-badge::after {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  right: 0;
+  z-index: 20;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.45rem;
+  background: hsl(var(--card));
+  box-shadow: 0 6px 18px rgb(15 23 42 / 0.22);
+  color: hsl(var(--foreground));
+  content: attr(data-tooltip);
+  font-family: "Poppins", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-3px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+  white-space: nowrap;
+}
+
+.status-badge:hover::after,
+.status-badge:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Card Content */
