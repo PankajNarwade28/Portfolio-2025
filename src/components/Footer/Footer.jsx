@@ -5,7 +5,17 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "../ThemeProvider/ThemeProvider";
 import { Button } from "../ui/button";
 import axios from "axios";
+import { FaGithub, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
 const API_BASE = process.env.REACT_APP_API_URL; 
+
+const socialIconComponents = {
+  linkedin: FaLinkedin,
+  github: FaGithub,
+  leetcode: SiLeetcode,
+  instagram: FaInstagram,
+  youtube: FaYoutube,
+};
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -69,9 +79,9 @@ export const Footer = () => {
   const socialLinks = apiLinks
     .filter((link) => socialPlatforms.has(link.platform))
     .map((link) => ({
+      platform: link.platform,
       name: link.display_text,
       url: link.link_url,
-      icon: `/assets/images/${link.platform}.png`
     }));
 
   const handleEmailClick = () => {
@@ -162,21 +172,30 @@ export const Footer = () => {
             </p>
             
             <div className="social-links">
-              {socialLinks.map((social, index) => (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  className="social-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
-                  style={{ '--animation-delay': `${index * 0.1}s` }}
-                >
-                 <div className="social-icon-wrapper">
-                  <img src={social.icon} alt={social.name + ' icon'} className="social-icon-img" />
-                </div>
-                </a>
-              ))}
+              {socialLinks.map((social, index) => {
+                const SocialIcon = socialIconComponents[social.platform];
+
+                return (
+                  <a
+                    key={social.name}
+                    href={social.url}
+                    className="social-link"
+                    data-platform={social.platform}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.name}
+                    style={{ '--animation-delay': `${index * 0.1}s` }}
+                  >
+                    <span className="social-icon-wrapper">
+                      <SocialIcon
+                        className="social-icon"
+                        aria-hidden="true"
+                        focusable="false"
+                      />
+                    </span>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>

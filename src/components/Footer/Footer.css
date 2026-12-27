@@ -262,19 +262,6 @@
   transition: all 0.3s ease;
 }
 
-/* THIS IS THE FIX FOR THE STRETCHING */
-.social-icon-img {
-  width: 24px;  /* Keeps the icon a consistent size inside the circle */
-  height: 24px;
-  object-fit: contain; /* Magic property: scales image without squishing */
-}
-
-/* Optional: Make the image pop a little on hover */
-.social-link:hover .social-icon-img {
-  transform: scale(1.1);
-  transition: transform 0.3s ease;
-}
-
 /* =========================================
    Footer Bottom
    ========================================= */
@@ -449,27 +436,76 @@
 }
 
 #Footer .social-link {
+  --social-icon-color: #181717;
   display: inline-flex;
   padding: 0;
   border: 1px solid hsl(var(--border));
   border-radius: 999px;
   background: hsl(var(--card) / 0.75);
+  box-shadow: 0 4px 12px hsl(var(--foreground) / 0.06);
   transition:
     border-color 160ms ease,
     background-color 160ms ease,
     transform 160ms ease;
 }
 
+#Footer .social-link[data-platform="linkedin"] {
+  --social-icon-color: #0a66c2;
+}
+
+#Footer .social-link[data-platform="leetcode"] {
+  --social-icon-color: #b45309;
+}
+
+#Footer .social-link[data-platform="instagram"] {
+  --social-icon-color: #c13584;
+}
+
+#Footer .social-link[data-platform="youtube"] {
+  --social-icon-color: #dc2626;
+}
+
+#Footer .social-link[data-platform="github"] {
+  --social-icon-color: #181717;
+}
+
 #Footer .social-link:hover {
   transform: translateY(-2px);
+  box-shadow: 0 8px 20px hsl(var(--primary) / 0.14);
   border-color: hsl(var(--primary) / 0.5);
   background: hsl(var(--primary) / 0.08);
 }
 
 #Footer .social-icon-wrapper {
+  display: grid;
   width: 2.75rem;
   height: 2.75rem;
-  background: transparent;
+  place-items: center;
+  border-radius: 50%;
+  background: hsl(var(--secondary) / 0.72);
+}
+
+#Footer .social-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--social-icon-color);
+  transition: transform 160ms ease;
+}
+
+#Footer .social-link:hover .social-icon {
+  transform: scale(1.12);
+}
+
+.portfolio-theme.dark #Footer .social-link[data-platform="github"] {
+  --social-icon-color: #f8fafc;
+}
+
+.portfolio-theme.dark #Footer .social-link[data-platform="leetcode"] {
+  --social-icon-color: #ffa116;
+}
+
+.portfolio-theme.dark #Footer .social-link[data-platform="instagram"] {
+  --social-icon-color: #e4405f;
 }
 
 #Footer .footer-bottom {
@@ -570,7 +606,7 @@
   #Footer .logo-symbol,
   #Footer .footer-nav-link,
   #Footer .social-link,
-  #Footer .social-icon-img,
+  #Footer .social-icon,
   #Footer .theme-toggle,
   #Footer .scroll-top-btn {
     transition: none;
