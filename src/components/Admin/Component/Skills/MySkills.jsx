@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { createElement, useEffect, useRef, useState } from "react";
 import {
   Trash2,
   Plus,
@@ -8,23 +8,121 @@ import {
   Code,
   Award,
   Edit2,
+  ChevronDown,
 } from "lucide-react";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import axios from "axios";
 import Loading from "../LoadingEmpty/MyLoading";
 import Empty from "../LoadingEmpty/MyEmpty";
 import { toast } from "sonner";
+import {
+  getSkillCategoryIcon,
+  getSkillCategoryIconName,
+  getSkillCategoryIconOption,
+  skillCategoryIconOptions,
+} from "../../../../util/skillCategoryIcons";
 const API_BASE = process.env.REACT_APP_API_URL;
+
+const CategoryIconPicker = ({ value, onChange }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const pickerRef = useRef(null);
+  const triggerRef = useRef(null);
+  const selectedOption =
+    skillCategoryIconOptions.find((option) => option.name === value) ||
+    skillCategoryIconOptions[0];
+  const SelectedIcon = selectedOption.Icon;
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const closeOnOutsideClick = (event) => {
+      if (!pickerRef.current?.contains(event.target)) setIsOpen(false);
+    };
+    document.addEventListener("mousedown", closeOnOutsideClick);
+    return () =>
+      document.removeEventListener("mousedown", closeOnOutsideClick);
+  }, [isOpen]);
+
+  return (
+    <div
+      ref={pickerRef}
+      className="relative flex-1"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          setIsOpen(false);
+          triggerRef.current?.focus();
+          event.stopPropagation();
+        }
+      }}
+    >
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-label={`Category icon: ${selectedOption.label}`}
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((open) => !open)}
+        className="w-full min-w-0 flex items-center gap-3 bg-[#111831] border border-gray-600/30 rounded-lg px-3 py-3 text-white text-left focus:outline-none focus:border-cyan-500"
+      >
+        <SelectedIcon
+          size={20}
+          className="shrink-0 text-cyan-300"
+          aria-hidden="true"
+        />
+        <span className="truncate">{selectedOption.shortName}</span>
+        <span className="ml-auto text-xs text-gray-400">
+          {selectedOption.name}
+        </span>
+        <ChevronDown size={16} className="shrink-0 text-gray-400" />
+      </button>
+      {isOpen && (
+        <div className="absolute left-0 top-full z-[70] mt-2 grid max-h-64 w-full grid-cols-2 gap-1.5 overflow-y-auto rounded-xl border border-cyan-500/30 bg-[#111831] p-2 shadow-2xl sm:grid-cols-3">
+          {skillCategoryIconOptions.map((option) => {
+            const Icon = option.Icon;
+            return (
+              <button
+                key={option.name}
+                type="button"
+                title={option.label}
+                aria-label={`${option.label} (${option.name})`}
+                aria-pressed={option.name === value}
+                onClick={() => {
+                  onChange(option.name);
+                  setIsOpen(false);
+                  triggerRef.current?.focus();
+                }}
+                className={`flex min-w-0 items-center gap-2 rounded-lg px-2 py-2 text-left transition-colors hover:bg-cyan-500/15 focus:outline-none focus:ring-2 focus:ring-cyan-400 ${
+                  option.name === value
+                    ? "bg-cyan-500/20 text-cyan-200"
+                    : "text-gray-200"
+                }`}
+              >
+                <Icon size={17} className="shrink-0 text-cyan-300" />
+                <span className="min-w-0">
+                  <span className="block truncate text-xs">
+                    {option.shortName}
+                  </span>
+                  <span className="block truncate text-[10px] text-gray-400">
+                    {option.name}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+};
+
 const ManageSkills = () => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // State for Category Form
   const [newCategory, setNewCategory] = useState("");
-  const [iconFile, setIconFile] = useState(null);
+  const [newCategoryIcon, setNewCategoryIcon] = useState("CodeXml");
   const [editingModal, setEditingModal] = useState(null);
   const [categoryToEdit, setCategoryToEdit] = useState(null); // Stores {id, title, icon_url}
-  const [editCategoryFile, setEditCategoryFile] = useState(null);
 
   // State for Skill Form
   const [newSkill, setNewSkill] = useState({
@@ -100,34 +198,16 @@ const ManageSkills = () => {
   };
 
   // --- API ACTIONS ---
-  const uploadImage = async (file) => {
-    const formData = new FormData();
-    formData.append("file", file);
-    const res = await axios.post(`${API_BASE}/api/upload/image`, formData);
-    return res.data;
-  };
-
-  const getImageUrl = (icon) => {
-    try {
-      return typeof icon === "string" && icon.startsWith("{")
-        ? JSON.parse(icon).url
-        : icon;
-    } catch {
-      return icon;
-    }
-  };
-
   const addCategory = async () => {
     if (!newCategory.trim()) return alert("Enter a category title");
-    let iconUrl = iconFile ? await uploadImage(iconFile) : "";
     try {
       await axios.post(`${API_BASE}/api/categories`, {
         title: newCategory,
-        icon_url: iconUrl,
+        icon_url: newCategoryIcon,
         order_index: data.length + 1,
       });
       setNewCategory("");
-      setIconFile(null);
+      setNewCategoryIcon("CodeXml");
       fetchData();
     } catch (err) {
       console.error(err);
@@ -206,9 +286,9 @@ const ManageSkills = () => {
 
   // --- NEW: EDIT SKILL LOGIC ---
   const updateSkill = async () => {
-    if (!editingModal.skill_name.trim() || !editingModal.category_id) {
-      return alert("Required fields missing");
-    }
+    // if (!editingModal.skill_name.trim() || !editingModal.category_id) {
+    //   return alert("Required fields missing");
+    // }
     setLoading(true);
     try {
       await axios.put(
@@ -231,22 +311,13 @@ const ManageSkills = () => {
 
     setLoading(true);
     try {
-      let finalIconUrl = categoryToEdit.icon_url;
-
-      // 1. If a new file is selected, upload it first
-      if (editCategoryFile) {
-        finalIconUrl = await uploadImage(editCategoryFile);
-      }
-
-      // 2. Send update to API
       await axios.put(`${API_BASE}/api/categories/${categoryToEdit.id}`, {
         title: categoryToEdit.title,
-        icon_url: finalIconUrl,
+        icon_url: categoryToEdit.icon_url,
       });
 
       toast.success("Category updated!");
       setCategoryToEdit(null);
-      setEditCategoryFile(null);
       fetchData();
     } catch (err) {
       console.error(err);
@@ -295,12 +366,16 @@ const ManageSkills = () => {
               onChange={(e) => setNewCategory(e.target.value)}
               className="w-full bg-white/5 border border-gray-600/30 rounded-lg px-4 py-3 mb-4"
             />
-            <div className="flex gap-2">
-              <input
-                type="file"
-                onChange={(e) => setIconFile(e.target.files[0])}
-                className="text-sm flex-1"
+            <label className="text-sm text-gray-300 mb-2 block">
+              Category Icon
+            </label>
+            <div className="mb-4">
+              <CategoryIconPicker
+                value={newCategoryIcon}
+                onChange={setNewCategoryIcon}
               />
+            </div>
+            <div className="flex justify-end">
               <button
                 onClick={addCategory}
                 className="bg-cyan-500 px-6 py-2 rounded-lg flex items-center gap-2"
@@ -385,17 +460,36 @@ const ManageSkills = () => {
               >
                 <div className="flex justify-between items-center mb-6">
                   <div className="flex items-center gap-4">
-                    <img
-                      src={getImageUrl(cat.icon_url)}
-                      alt=""
-                      className="w-10 h-10 object-contain"
-                    />
-                    <h2 className="text-2xl font-bold">{cat.title}</h2>
+                    {createElement(
+                      getSkillCategoryIcon(cat.icon_url, cat.title),
+                      {
+                        size: 36,
+                        className: "shrink-0 text-cyan-300",
+                        "aria-hidden": true,
+                      },
+                    )}
+                    <div className="min-w-0">
+                      <h2 className="text-2xl font-bold">{cat.title}</h2>
+                      <span className="text-xs text-cyan-200/70">
+                        {
+                          getSkillCategoryIconOption(cat.icon_url, cat.title)
+                            .shortName
+                        }
+                      </span>
+                    </div>
                   </div>
                   <div>
                     {/* Change this in your category map */}
                     <button
-                      onClick={() => setCategoryToEdit(cat)} // Open the new modal
+                      onClick={() =>
+                        setCategoryToEdit({
+                          ...cat,
+                          icon_url: getSkillCategoryIconName(
+                            cat.icon_url,
+                            cat.title,
+                          ),
+                        })
+                      }
                       className="text-cyan-400 hover:text-cyan-300 p-2 transition-colors"
                     >
                       <Edit2 size={20} />
@@ -492,7 +586,7 @@ const ManageSkills = () => {
         {/* --- EDIT MODAL OVERLAY --- */}
         {editingModal && (
           <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-[#1a1f3a] border border-cyan-500/30 rounded-2xl p-6 w-full max-w-md shadow-2xl">
+            <div className="admin-modal-panel w-full max-w-md rounded-2xl border border-cyan-500/30 bg-[#1a1f3a] p-6 shadow-2xl">
               <h2 className="text-2xl font-bold text-cyan-400 mb-6 flex items-center gap-2">
                 <Edit2 size={20} /> Edit Skill
               </h2>
@@ -584,7 +678,7 @@ const ManageSkills = () => {
         {/* --- EDIT CATEGORY MODAL --- */}
         {categoryToEdit && (
           <div className="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-[60] p-4">
-            <div className="bg-[#1a1f3a] border border-cyan-500/40 rounded-3xl p-8 w-full max-w-md shadow-2xl">
+            <div className="admin-modal-panel w-full max-w-md rounded-3xl border border-cyan-500/40 bg-[#1a1f3a] p-8 shadow-2xl">
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-2xl font-bold text-cyan-400 flex items-center gap-2">
                   <Award size={24} /> Edit Category
@@ -616,38 +710,28 @@ const ManageSkills = () => {
                   />
                 </div>
 
-                {/* Current Image Preview */}
+                {/* Category Icon */}
                 <div>
                   <label className="text-sm text-gray-400 mb-2 block">
-                    Icon / Image
+                    Category Icon
                   </label>
                   <div className="flex items-center gap-4 bg-white/5 p-4 rounded-xl border border-gray-600/20">
-                    <img
-                      src={
-                        editCategoryFile
-                          ? URL.createObjectURL(editCategoryFile)
-                          : getImageUrl(categoryToEdit.icon_url)
+                    <CategoryIconPicker
+                      value={categoryToEdit.icon_url}
+                      onChange={(iconName) =>
+                        setCategoryToEdit({
+                          ...categoryToEdit,
+                          icon_url: iconName,
+                        })
                       }
-                      alt="Preview"
-                      className="w-12 h-12 object-contain bg-black/20 rounded-lg p-1"
                     />
-                    <div className="flex-1">
-                      <input
-                        type="file"
-                        onChange={(e) => setEditCategoryFile(e.target.files[0])}
-                        className="text-xs text-gray-400 file:mr-4 file:py-1 file:px-2 file:rounded-full file:border-0 file:text-xs file:bg-cyan-500/10 file:text-cyan-400 hover:file:bg-cyan-500/20 cursor-pointer"
-                      />
-                    </div>
                   </div>
                 </div>
               </div>
 
               <div className="flex gap-4 mt-10">
                 <button
-                  onClick={() => {
-                    setCategoryToEdit(null);
-                    setEditCategoryFile(null);
-                  }}
+                  onClick={() => setCategoryToEdit(null)}
                   className="flex-1 bg-gray-800 hover:bg-gray-700 py-3 rounded-xl transition-colors"
                 >
                   Cancel

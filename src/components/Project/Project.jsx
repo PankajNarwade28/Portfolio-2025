@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import "./Project.css"; 
 import axios from "axios";
 import ProjectCard from "./ProjectCard/ProjectCard.jsx"; 
+import { Button } from "../ui/button";
 
 const API_URL = process.env.REACT_APP_API_URL;
  
@@ -88,22 +89,24 @@ export const Project = () => {
         <div className="projects-controls">
           <div className="filter-container">
             {filterOptions.map((option) => (
-              <button
+              <Button
                 key={option.value}
+                variant="outline"
                 className={`filter-btn ${
                   filter === option.value ? "active" : ""
                 }`}
                 onClick={() => handleFilterChange(option.value)}
+                aria-pressed={filter === option.value}
               >
                 <span className="filter-icon">{option.icon}</span>
                 <span className="filter-label">{option.label}</span>
-              </button>
+              </Button>
             ))}
           </div>
         </div>
 
         {loading ? (
-          <div style={{ textAlign: "center", color: "white", padding: "2rem" }}>
+          <div className="projects-loading-state">
             <h2>Loading projects...</h2>
           </div>
         ) : (
@@ -134,7 +137,8 @@ export const Project = () => {
             {/* Load More Button */}
             {hasMoreProjects && (
               <div className="load-more-container">
-                <button
+                <Button
+                  variant="default"
                   className={`load-more-btn ${isLoadingMore ? "loading" : ""}`}
                   onClick={loadMore}
                   disabled={isLoadingMore}
@@ -158,7 +162,7 @@ export const Project = () => {
                       </svg>
                     </>
                   )}
-                </button>
+                </Button>
                 <div className="load-more-info">
                   Showing {Math.min(visibleProjects, filteredProjects.length)} of{" "}
                   {filteredProjects.length} projects

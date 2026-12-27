@@ -12,7 +12,7 @@ const MyPersonal = ({
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-[#161b2c] p-6 md:p-8 rounded-2xl space-y-8"
+      className="admin-personal-form bg-[#161b2c] p-6 md:p-8 rounded-2xl space-y-8"
     >
       <h2 className="text-xl md:text-2xl font-bold">Personal Information</h2>
 

@@ -20,7 +20,13 @@ const Admin = () => {
     navigate("/");
   };
 
-  if (!user) return <p className="p-6">Loading...</p>;
+  if (!user) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-950 p-6 text-slate-300">
+        Loading...
+      </div>
+    );
+  }
 
   return (
     <AdminLayout user={user} onLogout={handleLogout}>

@@ -1,6 +1,7 @@
 import React from "react";
 import { useState, useEffect } from "react";
 import {  getSkillPrintStatement } from "../../../../util/data";
+import { getSkillCategoryIcon } from "../../../../util/skillCategoryIcons";
 import axios from "axios";
 import "./Skills.css";
 import Loading from "../LoadingEmpty/Loading";
@@ -64,14 +65,6 @@ export const Skills = ({ activeTab }) => {
     };
   }, [activeTab, loading, skillsData]); // Re-run when loading finishes or data changes
 
-  const parseIcon = (icon) => {
-    try {
-      return icon.startsWith("{") ? JSON.parse(icon).url : icon;
-    } catch {
-      return icon;
-    }
-  };
-
   if (loading) return <Loading message="Loading Skill Section..." />;
   if (skillsData.length === 0)
     return (
@@ -95,8 +88,10 @@ export const Skills = ({ activeTab }) => {
           >
             <div className="category-header">
               <div className="category-icon">
-                {/* category.icon_url comes from your database */}
-                <img src={parseIcon(category.icon_url)} alt={category.title} />
+                {React.createElement(
+                  getSkillCategoryIcon(category.icon_url, category.title),
+                  { "aria-hidden": true },
+                )}
               </div>
               <h3 className="category-title">{category.title}</h3>
             </div>

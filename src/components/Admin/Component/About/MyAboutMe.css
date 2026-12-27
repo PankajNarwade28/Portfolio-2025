@@ -118,3 +118,30 @@
 .input {
   @apply w-full bg-[#0b0f1a] border border-gray-700 p-3 rounded-lg outline-none focus:border-purple-500;
 }
+
+.admin-shell.admin-light .admin-personal-form .input {
+  background-color: var(--admin-surface) !important;
+  border-color: var(--admin-border) !important;
+  color: var(--admin-text) !important;
+}
+
+.admin-shell.admin-light .admin-personal-form .input::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+
+.admin-shell.admin-light .admin-personal-form input[type="file"]::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.375rem 0.75rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: #e2e8f0;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.admin-shell.admin-light .admin-current-image-frame {
+  background-color: var(--admin-surface-muted) !important;
+  border-color: var(--admin-border) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}

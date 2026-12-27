@@ -3,6 +3,7 @@ import axios from "axios";
 import "./Certifications.css";
 import { PDFViewerModal } from "../PDFViewerModal/PDFViewerModal";
 import CertificationCard from "./CertificationCard/CertificationCard.jsx";
+import { Button } from "../ui/button";
 
 const API_BASE = process.env.REACT_APP_API_URL;
 
@@ -87,17 +88,19 @@ export const Certifications = () => {
         <div className="certifications-controls">
           <div className="cert-filter-container">
             {filterOptions.map((option) => (
-              <button
+              <Button
                 key={option.value}
+                variant="outline"
                 className={`cert-filter-btn ${filter === option.value ? "active" : ""}`}
                 onClick={() => {
                   setFilter(option.value);
                   setVisibleCertifications(6);
                 }}
+                aria-pressed={filter === option.value}
               >
                 <span className="cert-filter-icon">{option.icon}</span>
                 <span className="cert-filter-label">{option.label}</span>
-              </button>
+              </Button>
             ))}
           </div>
         </div>
@@ -140,7 +143,8 @@ export const Certifications = () => {
 
             {hasMoreCertifications && (
               <div className="load-more-container">
-                <button 
+                <Button
+                  variant="default"
                   className={`load-more-btn ${isLoadingMore ? 'loading' : ''}`}
                   onClick={loadMore}
                   disabled={isLoadingMore}
@@ -158,7 +162,7 @@ export const Certifications = () => {
                       </svg>
                     </>
                   )}
-                </button>
+                </Button>
                 <div className="load-more-info">
                   Showing {Math.min(visibleCertifications, filteredCertifications.length)} of {filteredCertifications.length} certifications
                 </div>

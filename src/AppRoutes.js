@@ -1,6 +1,7 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Navbar } from "./components/Navbar/Navbar";
+import { ThemeProvider } from "./components/ThemeProvider/ThemeProvider";
 import { Hero } from "./components/Hero/Hero";
 import { About } from "./components/About/About";
 import { Project } from "./components/Project/Project";
@@ -71,40 +72,49 @@ const AppRoutes = () => {
 
   return (
     <Routes>
-      {/* HOME ROUTE */}
       <Route
-        path="/"
         element={
-          <div className="data-scroll-container">
-            <Navbar />
-            <div>
-              <Hero />
-              <About />
-              <Project />
-              <Certifications />
-              <Contact />
-              <SecretAdminTrigger />
-            </div>
-            <Footer />
-          </div>
+          <ThemeProvider>
+            <Outlet />
+          </ThemeProvider>
         }
-      />
+      >
+        {/* HOME ROUTE */}
+        <Route
+          path="/"
+          element={
+            <div className="data-scroll-container">
+              <Navbar />
+              <div>
+                <Hero />
+                <About />
+                <Project />
+                <Certifications />
+                <Contact />
+                <SecretAdminTrigger />
+              </div>
+              <Footer />
+            </div>
+          }
+        />
+
+        <Route path="/admin" element={<Admin />}>
+          <Route index element={<Navigate to="dashboard" />} />
+          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="my-projects" element={<MyProjects />} />
+          <Route path="my-skills" element={<ManageSkills />} />
+          <Route path="my-about" element={<ManageAboutMe />} />
+          <Route path="my-education" element={<MyEducation />} />
+          <Route path="my-achievements" element={<MyAchievements />} />
+          <Route path="my-tech" element={<MyTech />} />
+          <Route path="my-links" element={<MyLinks />} />
+          <Route path="my-certificates" element={<ManageCertificates />} />
+          {/* Add more admin routes here */}
+        </Route>
+      </Route>
 
       {/* TEST ROUTE (NO NAVBAR / FOOTER) */}
       <Route path="/test" element={<Test />} />
-      <Route path="/admin" element={<Admin />}>
-        <Route index element={<Navigate to="dashboard" />} />
-        <Route path="dashboard" element={<Dashboard />} />
-        <Route path="my-projects" element={<MyProjects />} />
-        <Route path="my-skills" element={<ManageSkills />} />
-        <Route path="my-about" element={<ManageAboutMe />} />
-        <Route path="my-education" element={<MyEducation />} />
-        <Route path="my-achievements" element={<MyAchievements />} />
-        <Route path="my-tech" element={<MyTech />} />
-        <Route path="my-links" element={<MyLinks />} />
-        <Route path="my-certificates" element={<ManageCertificates />} />
-        {/* Add more admin routes here */}
-      </Route>
     </Routes>
   );
 };

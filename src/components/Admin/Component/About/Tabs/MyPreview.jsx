@@ -1,6 +1,6 @@
 import React from "react";
 
-const MyPreview = ({ formData, titles }) => {
+const MyPreview = ({ formData, titles, designation }) => {
   return (
     <div className="bg-[#161b2c] p-6 md:p-10 rounded-2xl border border-white/5 space-y-6">
       {/* Profile Header */}
@@ -16,7 +16,7 @@ const MyPreview = ({ formData, titles }) => {
             {formData.full_name}
           </h2>
           <p className="text-purple-400 text-sm mt-1">
-            {formData.current_role}
+            {designation}
           </p>
 
           <div className="flex flex-wrap gap-2 mt-3 justify-center md:justify-start">

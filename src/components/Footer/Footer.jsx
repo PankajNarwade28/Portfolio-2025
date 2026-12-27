@@ -1,11 +1,17 @@
 import React, { useState, useEffect, useMemo } from "react";
 import "./Footer.css"; 
 import { ResumeModal } from "../ResumeModal/ResumeModal";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "../ThemeProvider/ThemeProvider";
+import { Button } from "../ui/button";
 import axios from "axios";
 const API_BASE = process.env.REACT_APP_API_URL; 
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const { theme, toggleTheme } = useTheme();
+  const ThemeIcon = theme === "dark" ? Sun : Moon;
+  const themeLabel = `Switch to ${theme === "dark" ? "light" : "dark"} theme`;
   const [isVisible, setIsVisible] = useState(false);
   const [isPdfOpen, setIsPdfOpen] = useState(false);
   const [apiLinks, setApiLinks] = useState([]);
@@ -191,11 +197,16 @@ export const Footer = () => {
             </div>
             
             <div className="footer-actions">
-              <div className="theme-toggle">
-                <button className="theme-btn" aria-label="Toggle theme">
-                  <span className="theme-icon">🌙</span>
-                </button>
-              </div>
+              <Button
+                variant="outline"
+                size="icon"
+                className="theme-toggle"
+                onClick={toggleTheme}
+                aria-label={themeLabel}
+                title={themeLabel}
+              >
+                <ThemeIcon aria-hidden="true" />
+              </Button>
               
               <button className="scroll-top-btn" onClick={handleScrollToTop} aria-label="Scroll to top">
                 <svg viewBox="0 0 24 24" fill="none">

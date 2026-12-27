@@ -53,14 +53,14 @@ const Dashboard = () => {
   }, []);
 
   return (
-    <div className="p-6 text-gray-100 min-h-screen">
+    <div className="admin-dashboard-page min-h-full text-gray-100">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-white mb-1">Admin Dashboard</h1>
         <p className="text-sm text-gray-400">System status and portfolio overview.</p>
       </div>
 
       {/* SECTION 1: System Status */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2">
         <StatusCard title="Backend Server" status={backendStatus} />
         <StatusCard title="Database (Supabase)" status={dbStatus} />
       </div>
@@ -69,7 +69,7 @@ const Dashboard = () => {
       <h2 className="text-xl font-bold text-white mb-4 border-b border-slate-700 pb-2">Overview</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         
-        <div className="bg-slate-800 p-5 rounded-xl border border-slate-700 flex items-center gap-4 shadow-lg">
+        <div data-admin-card className="flex items-center gap-4 rounded-xl border border-slate-700/70 bg-slate-800/80 p-5 shadow-lg">
           <div className="p-3 bg-blue-500/20 text-blue-400 rounded-lg">
             <HiOutlineAcademicCap size={28} />
           </div>
@@ -79,7 +79,7 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="bg-slate-800 p-5 rounded-xl border border-slate-700 flex items-center gap-4 shadow-lg">
+        <div data-admin-card className="flex items-center gap-4 rounded-xl border border-slate-700/70 bg-slate-800/80 p-5 shadow-lg">
           <div className="p-3 bg-purple-500/20 text-purple-400 rounded-lg">
             <HiOutlineBriefcase size={28} />
           </div>
@@ -89,7 +89,7 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="bg-slate-800 p-5 rounded-xl border border-slate-700 flex items-center gap-4 shadow-lg">
+        <div data-admin-card className="flex items-center gap-4 rounded-xl border border-slate-700/70 bg-slate-800/80 p-5 shadow-lg">
           <div className="p-3 bg-green-500/20 text-green-400 rounded-lg">
             <HiOutlineMail size={28} />
           </div>
@@ -102,7 +102,7 @@ const Dashboard = () => {
       </div>
 
       {/* SECTION 3: Recent Activity / Data List */}
-      <div className="bg-slate-800 rounded-xl border border-slate-700 shadow-lg overflow-hidden">
+      <div data-admin-card className="overflow-hidden rounded-xl border border-slate-700/70 bg-slate-800/80 shadow-lg">
         <div className="p-5 border-b border-slate-700">
           <h2 className="text-lg font-bold text-white">Recent Certifications</h2>
         </div>

@@ -74,6 +74,492 @@
   left: 100%;
 }
 
+#Home.hero-container {
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: clamp(6.5rem, 11vh, 8rem) clamp(1.25rem, 5vw, 4.5rem)
+    clamp(3.5rem, 7vh, 5.5rem);
+  background:
+    radial-gradient(ellipse at 82% 22%, hsl(var(--primary) / 0.1), transparent 35%),
+    radial-gradient(ellipse at 8% 82%, hsl(192 91% 42% / 0.08), transparent 34%),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+#Home .hero-background {
+  pointer-events: none;
+  opacity: 0.42;
+}
+
+#Home .grid-overlay {
+  background-image:
+    linear-gradient(hsl(var(--primary) / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--primary) / 0.07) 1px, transparent 1px);
+  mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+
+#Home .particle {
+  background: hsl(var(--primary) / 0.5);
+}
+
+#Home .particle:nth-child(odd) {
+  background: hsl(192 91% 42% / 0.5);
+}
+
+#Home .gradient-orb {
+  opacity: 0.18;
+}
+
+#Home .hero-content-wrapper {
+  width: min(100%, 1240px);
+  grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+#Home .hero-content {
+  min-width: 0;
+}
+
+#Home .content-animation {
+  animation: hero-content-enter 650ms ease-out both;
+}
+
+#Home .hero-availability {
+  width: fit-content;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+}
+
+#Home .availability-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px hsl(var(--background) / 0.75);
+}
+
+#Home .subtitle {
+  margin: 0 0 0.9rem;
+  color: hsl(var(--muted-foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+#Home .company-highlight {
+  color: hsl(var(--primary));
+}
+
+#Home .main-title {
+  max-width: 15ch;
+  margin: 0 0 1.25rem;
+  color: hsl(var(--foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(2.5rem, 5.15vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+#Home .gradient-text {
+  background: linear-gradient(110deg, hsl(var(--primary)), hsl(192 91% 42%));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#Home .description {
+  max-width: 58ch;
+  margin: 0 0 1.4rem;
+  color: hsl(var(--muted-foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+  line-height: 1.8;
+}
+
+#Home .highlight,
+#Home .typewriter-text {
+  color: hsl(var(--primary));
+}
+
+#Home .typewriter-container {
+  min-height: 2rem;
+  margin-bottom: 1.75rem;
+  color: hsl(var(--foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+}
+
+#Home .typewriter-label {
+  color: hsl(var(--muted-foreground));
+}
+
+#Home .typewriter-text {
+  font-weight: 600;
+}
+
+#Home .cursor {
+  color: hsl(var(--primary));
+}
+
+#Home .action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.65rem;
+}
+
+#Home .hero-work-button,
+#Home .hero-contact-button,
+#Home .hero-admin-button {
+  min-height: 2.9rem;
+  border-radius: 0.8rem;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#Home .hero-work-button {
+  border: 1px solid hsl(var(--primary) / 0.3);
+  background: linear-gradient(115deg, hsl(var(--primary)), hsl(192 91% 42%));
+  color: white;
+  box-shadow: 0 8px 20px hsl(var(--primary) / 0.2);
+}
+
+#Home .hero-work-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px hsl(var(--primary) / 0.28);
+}
+
+#Home .hero-work-button svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 160ms ease;
+}
+
+#Home .hero-work-button:hover svg {
+  transform: translateX(3px);
+}
+
+#Home .hero-contact-button {
+  border-color: hsl(var(--border));
+  background: hsl(var(--card) / 0.7);
+  color: hsl(var(--foreground));
+}
+
+#Home .hero-contact-button:hover {
+  border-color: hsl(var(--primary) / 0.45);
+  background: hsl(var(--accent));
+  color: hsl(var(--primary));
+}
+
+#Home .hero-admin-button {
+  border: 1px solid hsl(var(--destructive) / 0.3);
+  background: hsl(var(--destructive) / 0.08);
+  color: hsl(var(--destructive));
+  box-shadow: none;
+}
+
+#Home .hero-admin-button:hover {
+  border-color: hsl(var(--destructive) / 0.45);
+  background: hsl(var(--destructive) / 0.14);
+  color: hsl(var(--destructive));
+}
+
+#Home .btn-glow {
+  display: none;
+}
+
+#Home .social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+#Home .social-link {
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  place-items: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.8rem;
+  background: hsl(var(--card) / 0.72);
+  color: hsl(var(--muted-foreground));
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+#Home .social-link:hover {
+  transform: translateY(-2px);
+  border-color: hsl(var(--primary) / 0.4);
+  background: hsl(var(--primary) / 0.08);
+  color: hsl(var(--primary));
+  box-shadow: 0 5px 14px hsl(var(--primary) / 0.12);
+}
+
+#Home .social-link svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+#Home .copy-toast {
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+}
+
+#Home .hero-image-section {
+  min-width: 0;
+}
+
+#Home .image-container {
+  width: min(100%, 470px);
+  height: clamp(340px, 41vw, 470px);
+  margin-inline: auto;
+}
+
+#Home .profile-image-container {
+  width: clamp(230px, 27vw, 310px);
+  height: clamp(230px, 27vw, 310px);
+  overflow: visible;
+}
+
+#Home .profile-image {
+  border: 5px solid hsl(var(--card) / 0.8);
+  box-shadow: 0 18px 55px rgb(15 23 42 / 0.14);
+}
+
+#Home .image-backdrop {
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(192 91% 42%));
+  opacity: 0.24;
+}
+
+#Home .image-ring {
+  opacity: 0.7;
+}
+
+#Home .ring-1 {
+  border-top-color: hsl(var(--primary));
+  border-right-color: hsl(var(--primary));
+}
+
+#Home .ring-2 {
+  border-bottom-color: hsl(192 91% 42%);
+  border-left-color: hsl(192 91% 42%);
+}
+
+#Home .ring-3 {
+  border-top-color: hsl(var(--primary) / 0.65);
+  border-right-color: hsl(var(--primary) / 0.65);
+}
+
+#Home .floating-tech-icon {
+  border-color: hsl(var(--border) / 0.9);
+  border-radius: 1rem;
+  background: hsl(var(--card) / 0.78);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.08);
+}
+
+#Home .tech-icon-inner {
+  color: hsl(var(--foreground));
+}
+
+#Home .tech-tooltip {
+  border-color: hsl(var(--border));
+  background: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  font-family: "Poppins", sans-serif;
+}
+
+#Home .tech-tooltip::after {
+  border-top-color: hsl(var(--popover));
+}
+
+#Home .activity-indicator {
+  bottom: 1.25rem;
+  border-color: hsl(145 63% 42% / 0.25);
+  background: hsl(var(--card) / 0.88);
+  color: hsl(145 63% 32%);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.08);
+}
+
+#Home .activity-dot {
+  background: hsl(145 63% 42%);
+}
+
+#Home .skeleton-wrapper {
+  min-height: 550px;
+}
+
+#Home .skeleton-badge,
+#Home .skeleton-subtitle,
+#Home .skeleton-title,
+#Home .skeleton-description,
+#Home .skeleton-typewriter,
+#Home .skeleton-btn,
+#Home .skeleton-profile-circle {
+  border: 1px solid hsl(var(--border));
+  background: linear-gradient(
+    110deg,
+    hsl(var(--muted) / 0.55) 8%,
+    hsl(var(--card)) 18%,
+    hsl(var(--muted) / 0.55) 33%
+  );
+  background-size: 200% 100%;
+}
+
+@keyframes hero-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  #Home .hero-content-wrapper {
+    grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
+    gap: 1.5rem;
+  }
+
+  #Home .image-container {
+    height: clamp(330px, 42vw, 410px);
+  }
+
+  #Home .profile-image-container {
+    width: clamp(220px, 27vw, 280px);
+    height: clamp(220px, 27vw, 280px);
+  }
+}
+
+@media (max-width: 768px) {
+  #Home.hero-container {
+    min-height: 100svh;
+    align-items: flex-start;
+    padding: 6.25rem 1.25rem 3.5rem;
+  }
+
+  #Home .hero-content-wrapper {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  #Home .hero-content {
+    align-items: center;
+  }
+
+  #Home .main-title {
+    max-width: 18ch;
+    font-size: clamp(2.35rem, 8vw, 3.6rem);
+  }
+
+  #Home .description {
+    max-width: 54ch;
+  }
+
+  #Home .action-buttons,
+  #Home .social-links {
+    justify-content: center;
+  }
+
+  #Home .action-buttons {
+    margin-bottom: 1.1rem;
+  }
+
+  #Home .hero-image-section {
+    width: 100%;
+  }
+
+  #Home .image-container {
+    height: clamp(300px, 72vw, 390px);
+  }
+
+  #Home .profile-image-container {
+    width: clamp(220px, 52vw, 270px);
+    height: clamp(220px, 52vw, 270px);
+  }
+
+  #Home .activity-indicator {
+    bottom: 0.4rem;
+  }
+
+  #Home .skeleton-wrapper {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  #Home.hero-container {
+    padding: 5.75rem 1rem 2.75rem;
+  }
+
+  #Home .hero-content-wrapper {
+    gap: 0;
+  }
+
+  #Home .main-title {
+    font-size: clamp(2.15rem, 10vw, 2.8rem);
+  }
+
+  #Home .description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  #Home .action-buttons {
+    width: min(100%, 22rem);
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #Home .hero-work-button,
+  #Home .hero-contact-button,
+  #Home .hero-admin-button {
+    width: 100%;
+  }
+
+  #Home .image-container {
+    height: 300px;
+  }
+
+  #Home .profile-image-container {
+    width: 210px;
+    height: 210px;
+  }
+
+  #Home .activity-indicator {
+    bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #Home .content-animation {
+    animation: none;
+  }
+
+  #Home .social-link:hover,
+  #Home .hero-work-button:hover {
+    transform: none;
+  }
+}
+
 
 /* Existing Button Styles */
 #About-Section {

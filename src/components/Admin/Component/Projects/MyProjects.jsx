@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import axios from "axios";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { toast } from "sonner";
@@ -247,10 +248,10 @@ const MyProjects = () => {
                             <span
                               className={`text-[10px] px-1.5 py-0.5 rounded-full ${
                                 p.status === "completed"
-                                  ? "bg-green-900/50 text-green-400"
+                                  ? "project-status--completed bg-green-900/50 text-green-400"
                                   : p.status === "in-progress"
-                                    ? "bg-blue-900/50 text-blue-400"
-                                    : "bg-gray-800 text-gray-400"
+                                    ? "project-status--in-progress bg-blue-900/50 text-blue-400"
+                                    : "project-status--planned bg-gray-800 text-gray-400"
                               }`}
                             >
                               {p.status}
@@ -304,7 +305,7 @@ const MyProjects = () => {
       {/* POPUP MODAL FORM */}
       {isFormVisible && (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
-          <div className="bg-[#1e293b] rounded-lg w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-700">
+          <div className="admin-modal-panel bg-[#1e293b] rounded-lg w-full max-w-2xl shadow-2xl border border-slate-700">
             <div className="sticky top-0 bg-[#1e293b] border-b border-slate-700 p-5 flex justify-between items-center z-10">
               <h2 className="text-xl font-bold">
                 {editingId ? "Edit Project" : "Add New Project"}
@@ -486,45 +487,49 @@ const MyProjects = () => {
 
                       {/* Full Screen Modal */}
                       {isFullscreen && (
-                        <div
-                          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 backdrop-blur-sm cursor-zoom-out"
-                          onClick={() => setIsFullscreen(false)}
-                        >
-                          {/* Close Button */}
-                          <button
-                            className="absolute top-6 right-6 text-white/70 hover:text-white transition-colors"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setIsFullscreen(false);
-                            }}
+                        createPortal(
+                          <div
+                            className="fixed inset-0 z-[1000] flex cursor-zoom-out items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+                            onClick={() => setIsFullscreen(false)}
                           >
-                            <svg
-                              className="w-8 h-8"
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
+                            <button
+                              type="button"
+                              aria-label="Close image preview"
+                              className="absolute right-6 top-6 text-white/70 transition-colors hover:text-white"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setIsFullscreen(false);
+                              }}
                             >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M6 18L18 6M6 6l12 12"
-                              />
-                            </svg>
-                          </button>
+                              <svg
+                                className="h-8 w-8"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M6 18L18 6M6 6l12 12"
+                                />
+                              </svg>
+                            </button>
 
-                          {/* Full Image */}
-                          <img
-                            src={
-                              file
-                                ? URL.createObjectURL(file)
-                                : form.thumbnail_url
-                            }
-                            alt="Full Screen Preview"
-                            className="max-h-[90vh] max-w-[90vw] object-contain rounded-lg shadow-2xl cursor-default"
-                            onClick={(e) => e.stopPropagation()} // Prevents closing when clicking the image itself
-                          />
-                        </div>
+                            <img
+                              src={
+                                file
+                                  ? URL.createObjectURL(file)
+                                  : form.thumbnail_url
+                              }
+                              alt="Full Screen Preview"
+                              className="max-h-[90vh] max-w-[90vw] cursor-default rounded-lg object-contain shadow-2xl"
+                              onClick={(e) => e.stopPropagation()}
+                            />
+                          </div>,
+                          document.body,
+                        )
                       )}
                     </>
                   )}

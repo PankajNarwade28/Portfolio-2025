@@ -2,8 +2,9 @@ import React, { useEffect } from "react";
 import AppRoutes from "./AppRoutes";
 import AOS from 'aos';
 import 'aos/dist/aos.css'; 
-import { Toaster } from "sonner";   
-import { toast } from "react-toastify";
+import { Toaster } from "sonner";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 
 
@@ -25,7 +26,15 @@ useEffect(() => {
 
   return (
     <>
-      <Toaster position="top-right" reverseOrder={false} />
+      <ToastContainer
+        position="top-right"
+        style={{ zIndex: 2147483647 }}
+      />
+      <Toaster
+        position="top-right"
+        reverseOrder={false}
+        style={{ zIndex: 2147483646 }}
+      />
       <AppRoutes />
     </>
   );

@@ -283,3 +283,212 @@
         inset: 1.2rem;
     }
 }
+
+#About .about-content-grid {
+    width: min(100%, 1120px);
+    grid-template-columns: minmax(0, 1.5fr) minmax(17rem, 0.75fr);
+    align-items: stretch;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    padding: 0;
+}
+
+#About .intro-card,
+#About .profile-card {
+    height: 100%;
+    border: 1px solid hsl(var(--border));
+    border-radius: 1.25rem;
+    background: hsl(var(--card) / 0.88);
+    box-shadow: 0 14px 38px rgb(15 23 42 / 0.06);
+    backdrop-filter: blur(16px);
+}
+
+#About .intro-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 0;
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+#About .greeting {
+    gap: 0.75rem;
+    margin: 0;
+}
+
+#About .greeting h3 {
+    color: hsl(var(--foreground));
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+#About .wave {
+    flex: 0 0 auto;
+}
+
+#About .name-highlight,
+#About .stat-number {
+    color: hsl(var(--primary));
+}
+
+#About .bio-text {
+    margin: 0;
+    color: hsl(var(--muted-foreground));
+    font-family: "Poppins", sans-serif;
+    font-size: 0.98rem;
+    line-height: 1.8;
+}
+
+#About .journey-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+}
+
+#About .journey-stats .stat-item {
+    min-width: 0;
+    padding: 0.9rem 0.65rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.85rem;
+    background: hsl(var(--background) / 0.72);
+}
+
+#About .journey-stats .stat-number {
+    margin: 0 0 0.3rem;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    line-height: 1.2;
+}
+
+#About .journey-stats .stat-label {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+#About .interests-section h4 {
+    margin: 0 0 0.75rem;
+    color: hsl(var(--foreground));
+    font-family: "Poppins", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+#About .interest-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.5rem;
+}
+
+#About .interest-tag {
+    min-width: 0;
+    border-color: hsl(var(--primary) / 0.18);
+    background: hsl(var(--primary) / 0.08);
+    color: hsl(var(--primary));
+    font-size: 0.8rem;
+}
+
+#About .profile-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+#About .profile-image-wrapper {
+    display: grid;
+    min-height: 18rem;
+    flex: 1;
+    place-items: center;
+    overflow: hidden;
+    padding: 1.75rem;
+    background:
+        radial-gradient(circle at 50% 42%, hsl(var(--primary) / 0.1), transparent 58%),
+        hsl(var(--card));
+}
+
+#About .profile-image {
+    width: clamp(170px, 20vw, 220px);
+    height: clamp(170px, 20vw, 220px);
+    border: 5px solid hsl(var(--card));
+    box-shadow: 0 12px 32px rgb(15 23 42 / 0.16);
+}
+
+#About .image-border {
+    inset: auto;
+    width: clamp(184px, 21vw, 234px);
+    height: clamp(184px, 21vw, 234px);
+    border: 2px solid hsl(var(--primary) / 0.55);
+    background: transparent;
+}
+
+#About .card-footer {
+    padding: 1.25rem 1.5rem 1.5rem;
+    border-top: 1px solid hsl(var(--border));
+}
+
+#About .card-footer h4 {
+    margin: 0 0 0.35rem;
+    color: hsl(var(--foreground));
+    font-family: "Poppins", sans-serif;
+    font-size: 1.1rem;
+}
+
+#About .card-footer p {
+    margin: 0 0 1rem;
+    color: hsl(var(--muted-foreground));
+}
+
+#About .connect-btn {
+    width: 100%;
+    min-height: 2.75rem;
+    border-radius: 0.75rem;
+    background: linear-gradient(115deg, hsl(var(--primary)), hsl(192 91% 42%));
+    color: white;
+    font-family: "Poppins", sans-serif;
+}
+
+#About .connect-btn:hover {
+    transform: translateY(-1px);
+}
+
+@media (max-width: 1024px) {
+    #About .about-content-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    #About .profile-card {
+        min-height: 0;
+    }
+
+    #About .profile-image-wrapper {
+        min-height: 16rem;
+    }
+}
+
+@media (max-width: 600px) {
+    #About .journey-stats {
+        gap: 0.5rem;
+    }
+
+    #About .journey-stats .stat-item {
+        padding: 0.75rem 0.4rem;
+    }
+
+    #About .journey-stats .stat-label {
+        font-size: 0.68rem;
+    }
+
+    #About .interest-tags {
+        justify-content: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #About .connect-btn:hover {
+        transform: none;
+    }
+}

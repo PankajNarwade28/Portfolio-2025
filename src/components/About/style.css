@@ -342,3 +342,305 @@
     0%, 100% { transform: translateY(0px) rotate(0deg); }
     50% { transform: translateY(-20px) rotate(180deg); }
 }
+
+#About.about-container {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    padding: clamp(2rem, 9vh, 7rem) 0 clamp(4rem, 8vh, 6rem);
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 12% 20%, hsl(var(--primary) / 0.08), transparent 36%),
+        radial-gradient(ellipse at 90% 78%, hsl(192 91% 42% / 0.07), transparent 34%),
+        hsl(var(--background));
+    color: hsl(var(--foreground));
+}
+
+#About .about-background {
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+#About .gradient-orb {
+    opacity: 0.14;
+}
+
+#About .orb-1 {
+    background: radial-gradient(circle, hsl(var(--primary)), transparent);
+}
+
+#About .orb-2 {
+    background: radial-gradient(circle, hsl(192 91% 42%), transparent);
+}
+
+#About .section-navigation {
+    margin: 0 auto 2.5rem;
+    padding: 0 clamp(1rem, 4vw, 2rem);
+}
+
+#About .nav-container-about {
+    display: grid;
+    width: min(100%, 930px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.35rem;
+    padding: 0.45rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 1rem;
+    background: hsl(var(--card) / 0.96);
+    box-shadow: 0 8px 28px rgb(15 23 42 / 0.06);
+    backdrop-filter: blur(16px);
+}
+
+#About .nav-tab {
+    display: inline-flex;
+    min-width: 0;
+    min-height: 2.9rem;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    background: transparent;
+    color: hsl(var(--foreground));
+    font-family: "Poppins", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        color 160ms ease,
+        transform 160ms ease;
+}
+
+#About .nav-tab:hover {
+    transform: translateY(-1px);
+    border-color: hsl(var(--border));
+    background: hsl(var(--accent));
+    color: hsl(var(--foreground));
+}
+
+#About .nav-tab.active {
+    border-color: hsl(var(--primary));
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: none;
+}
+
+#About .nav-tab:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+}
+
+#About .tab-icon {
+    width: 1rem;
+    height: 1rem;
+    flex: 0 0 auto;
+    font-size: 1rem;
+}
+
+#About .content-wrapper {
+    width: min(100%, 1260px);
+    padding: 0 clamp(1rem, 4vw, 2rem);
+}
+
+#About .content-section {
+    animation: about-fade-up 320ms ease-out both;
+}
+
+#About .section-header {
+    margin-bottom: 2rem;
+}
+
+#About .section-title {
+    margin: 0 0 0.8rem;
+    color: hsl(var(--foreground));
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+#About .title-underline {
+    width: 3.5rem;
+    height: 3px;
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(192 91% 42%));
+}
+
+#About .education-card,
+#About .achievement-card,
+#About .summary-card {
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--card) / 0.88);
+    box-shadow: 0 10px 30px rgb(15 23 42 / 0.05);
+    backdrop-filter: blur(14px);
+}
+
+#About .education-card:hover,
+#About .achievement-card:hover {
+    border-color: hsl(var(--primary) / 0.28);
+    box-shadow: 0 14px 34px hsl(var(--primary) / 0.08);
+}
+
+#About .degree-title,
+#About .achievement-title,
+#About .summary-card h4 {
+    color: hsl(var(--foreground));
+    font-family: "Poppins", sans-serif;
+}
+
+#About .degree-title .text-purple-400 {
+    color: hsl(var(--primary));
+}
+
+#About .institution,
+#About .achievement-year,
+#About .grade-value,
+#About .summary-stat .stat-number {
+    color: hsl(var(--primary));
+}
+
+#About .location,
+#About .description,
+#About .achievement-description,
+#About .summary-card p,
+#About .summary-stat .stat-label {
+    color: hsl(var(--muted-foreground));
+}
+
+#About .duration-badge,
+#About .achievement-year,
+#About .grade-value {
+    border: 1px solid hsl(var(--primary) / 0.2);
+    background: hsl(var(--primary) / 0.08);
+}
+
+#About .card-footer {
+    border-color: hsl(var(--border));
+}
+
+#About .timeline-dot {
+    border-color: hsl(var(--background));
+    background: hsl(var(--primary));
+}
+
+#About .timeline-line {
+    background: linear-gradient(to bottom, hsl(var(--primary)), hsl(var(--border)));
+}
+
+#About .current-badge {
+    border-color: hsl(var(--destructive) / 0.2);
+    background: hsl(var(--destructive) / 0.08);
+    color: hsl(var(--destructive));
+}
+
+#About .pulse-dot {
+    background: hsl(var(--destructive));
+}
+
+#About .achievement-category {
+    background: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+}
+
+#About .achievement-glow {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(192 91% 42%));
+}
+
+@keyframes about-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 700px) {
+    #About.about-container {
+        padding-top: 4.5rem;
+    }
+
+    #About .section-navigation {
+        margin-bottom: 2rem;
+    }
+
+    #About .nav-container-about {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #About .nav-tab {
+        justify-content: flex-start;
+        white-space: normal;
+    }
+
+    #About .achievements-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    #About .section-navigation {
+        padding-right: 0.75rem;
+        padding-left: 0.75rem;
+    }
+
+    #About .nav-container-about {
+        gap: 0.4rem;
+        padding: 0.4rem;
+    }
+
+    #About .nav-tab {
+        width: 100%;
+        min-height: 3rem;
+        flex-direction: row;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.6rem 0.4rem;
+        font-size: 0.8rem;
+        text-align: center;
+    }
+
+    #About .tab-label {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 420px) {
+    #About .summary-stats {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 360px) {
+    #About .nav-tab {
+        gap: 0.3rem;
+        padding-right: 0.3rem;
+        padding-left: 0.3rem;
+        font-size: 0.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #About .content-section,
+    #About .gradient-orb,
+    #About .particle,
+    #About .wave,
+    #About .status-dot,
+    #About .pulse-dot {
+        animation: none;
+    }
+
+    #About .nav-tab:hover,
+    #About .education-card:hover,
+    #About .achievement-card:hover {
+        transform: none;
+    }
+}

@@ -370,7 +370,7 @@ const MyCertificates = () => {
         <div className="fixed inset-0 bg-black/70 flex justify-center items-center z-50 p-4">
           <form
             onSubmit={handleSubmit}
-            className="bg-slate-800 p-6 rounded-lg w-full max-w-2xl space-y-6 shadow-xl max-h-[90vh] overflow-y-auto"
+            className="admin-modal-panel bg-slate-800 p-6 rounded-lg w-full max-w-2xl space-y-6 shadow-xl"
           >
             <h2 className="text-xl font-bold mb-4 border-b border-slate-700 pb-2">
               {editingId ? "Edit" : "Add"} Certificate

@@ -499,3 +499,297 @@
     grid-template-columns: 1fr; 
   }
 }
+
+#Certification.certifications-section {
+  isolation: isolate;
+  min-height: 100vh;
+  padding: 1rem 0 5rem;
+  background:
+    radial-gradient(ellipse at 88% 12%, hsl(var(--primary) / 0.08), transparent 36%),
+    radial-gradient(ellipse at 10% 86%, hsl(192 91% 42% / 0.06), transparent 32%),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+#Certification .certifications-background {
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+#Certification .particle {
+  background: hsl(var(--primary));
+}
+
+#Certification .particle:nth-child(odd) {
+  background: hsl(192 91% 42%);
+}
+
+#Certification .orb-1 {
+  background: radial-gradient(circle, hsl(var(--primary)), transparent);
+}
+
+#Certification .orb-2 {
+  background: radial-gradient(circle, hsl(192 91% 42%), transparent);
+}
+
+#Certification .certifications-container {
+  width: min(calc(100% - 2rem), 1240px);
+  max-width: none;
+  padding: 0;
+}
+
+#Certification .certifications-header {
+  margin-bottom: 2rem;
+}
+
+#Certification .section-title {
+  margin: 0 0 0.75rem !important;
+  color: hsl(var(--foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+#Certification .gradient-text {
+  background: linear-gradient(110deg, hsl(var(--primary)), hsl(192 91% 42%));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#Certification .section-subtitle {
+  max-width: 42rem;
+  margin: 0 auto;
+  color: hsl(var(--muted-foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  line-height: 1.7;
+}
+
+#Certification .certifications-controls {
+  margin: 0 auto 1.5rem;
+  padding: 0.6rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+  background: hsl(var(--card) / 0.88);
+  box-shadow: 0 8px 28px rgb(15 23 42 / 0.05);
+  backdrop-filter: blur(16px);
+}
+
+#Certification .cert-filter-container {
+  gap: 0.5rem;
+}
+
+#Certification .cert-filter-btn {
+  min-width: 0;
+  min-height: 2.75rem;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+#Certification .cert-filter-btn:hover {
+  border-color: hsl(var(--border));
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+  transform: translateY(-1px);
+}
+
+#Certification .cert-filter-btn.active {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  box-shadow: 0 5px 16px hsl(var(--primary) / 0.2);
+}
+
+#Certification .cert-filter-btn:focus-visible,
+#Certification .load-more-btn:focus-visible,
+#Certification .view-cert-btn:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+
+#Certification .results-info {
+  margin-bottom: 0.85rem;
+}
+
+#Certification .loading-spinner {
+  border-top-color: hsl(var(--primary));
+}
+
+#Certification .results-text,
+#Certification .load-more-info {
+  color: hsl(var(--muted-foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: 0.875rem;
+}
+
+#Certification .highlight {
+  color: hsl(var(--primary));
+}
+
+#Certification .certifications-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+#Certification .certification-card {
+  border-color: hsl(var(--border));
+  border-radius: 1.1rem;
+  background: hsl(var(--card) / 0.94);
+  box-shadow: 0 10px 30px rgb(15 23 42 / 0.06);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+#Certification .certification-card:hover,
+#Certification .certification-card:focus-within {
+  transform: translateY(-4px);
+  border-color: hsl(var(--primary) / 0.4);
+  box-shadow: 0 18px 38px hsl(var(--primary) / 0.12);
+}
+
+#Certification .cert-image-container,
+#Certification .image-placeholder {
+  background: hsl(var(--secondary));
+}
+
+#Certification .image-placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+#Certification .image-overlay {
+  background: rgb(15 23 42 / 0.68);
+}
+
+#Certification .certification-card:focus-within .image-overlay {
+  opacity: 1;
+}
+
+#Certification .cert-type-badge {
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--secondary)) !important;
+  color: hsl(var(--secondary-foreground));
+}
+
+#Certification .cert-title {
+  color: hsl(var(--foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+#Certification .cert-issuer {
+  color: hsl(var(--primary));
+}
+
+#Certification .cert-divider,
+#Certification .cert-date {
+  color: hsl(var(--muted-foreground));
+}
+
+#Certification .tech-tag {
+  border-color: hsl(var(--primary) / 0.22);
+  background: hsl(var(--primary) / 0.08);
+  color: hsl(var(--primary));
+}
+
+#Certification .credential-info {
+  border-color: hsl(var(--border));
+  background: hsl(var(--background) / 0.75);
+}
+
+#Certification .credential-label {
+  color: hsl(var(--muted-foreground));
+}
+
+#Certification .credential-id {
+  color: hsl(var(--foreground));
+}
+
+#Certification .view-cert-btn,
+#Certification .load-more-btn {
+  border: 1px solid transparent;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  box-shadow: 0 6px 18px hsl(var(--primary) / 0.18);
+}
+
+#Certification .view-cert-btn:hover,
+#Certification .load-more-btn:hover:not(:disabled) {
+  background: hsl(var(--primary) / 0.9);
+  box-shadow: 0 10px 24px hsl(var(--primary) / 0.25);
+}
+
+#Certification .load-more-btn {
+  min-height: 2.9rem;
+  padding: 0.8rem 1.35rem;
+  border-radius: 0.8rem;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+}
+
+#Certification .no-more-certifications p,
+#Certification .certifications-container > .text-gray-400 {
+  color: hsl(var(--muted-foreground));
+}
+
+@media (max-width: 900px) {
+  #Certification .certifications-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #Certification .certifications-container {
+    width: min(calc(100% - 1.5rem), 1240px);
+  }
+
+  #Certification .certifications-controls {
+    padding: 0.5rem;
+  }
+
+  #Certification .cert-filter-btn {
+    padding: 0.6rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  #Certification .certifications-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #Certification .cert-content {
+    padding: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #Certification .certifications-background,
+  #Certification .certification-item {
+    animation: none;
+  }
+
+  #Certification .certification-card,
+  #Certification .cert-image,
+  #Certification .cert-filter-btn,
+  #Certification .view-cert-btn,
+  #Certification .load-more-btn {
+    transition: none;
+  }
+}

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   HiOutlineUser,
   HiOutlineCloudUpload,
@@ -10,12 +10,35 @@ import {
 const MyCurrent = ({
   formData,
   setFormData,
+  personalInfo,
   handleInputChange,
   file,
   setFile,
+  heroImageFile,
+  setHeroImageFile,
   handleSubmit,
   loading,
 }) => {
+  const [heroImagePreview, setHeroImagePreview] = useState("");
+  const heroImageInputRef = useRef(null);
+
+  useEffect(() => {
+    if (!heroImageFile) {
+      setHeroImagePreview("");
+      if (heroImageInputRef.current) {
+        heroImageInputRef.current.value = "";
+      }
+      return;
+    }
+
+    const previewUrl = URL.createObjectURL(heroImageFile);
+    setHeroImagePreview(previewUrl);
+
+    return () => URL.revokeObjectURL(previewUrl);
+  }, [heroImageFile]);
+
+  const heroImageSrc = heroImagePreview || personalInfo?.profile_img;
+
   return (
     <form
       onSubmit={handleSubmit}
@@ -29,7 +52,7 @@ const MyCurrent = ({
           </h3>
 
           <div className="relative group">
-            <div className="w-40 h-40 sm:w-48 sm:h-48 md:w-56 md:h-56 rounded-[3rem] bg-[#1f2937] overflow-hidden border-4 border-[#111827] shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-transform group-hover:scale-[1.02]">
+            <div className="admin-current-image-frame w-40 h-40 sm:w-48 sm:h-48 md:w-56 md:h-56 rounded-[3rem] bg-[#1f2937] overflow-hidden border-4 border-[#111827] shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-transform group-hover:scale-[1.02]">
               {file ? (
                 <img
                   src={URL.createObjectURL(file)}
@@ -68,6 +91,49 @@ const MyCurrent = ({
             <p className="text-[10px] text-gray-500 font-mono text-center">
               System.out.println("Ready to Upload");
             </p>
+          </div>
+        </div>
+
+        <div className="bg-[#161b2c] p-6 rounded-[2rem] border border-white/5 shadow-2xl">
+          <h3 className="text-cyan-300 text-xs font-black uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
+            <HiOutlineCloudUpload /> Hero Profile Image
+          </h3>
+          <div className="flex items-center gap-4">
+            <div className="admin-current-image-frame w-20 h-20 shrink-0 rounded-2xl bg-[#1f2937] overflow-hidden border border-white/10 flex items-center justify-center">
+              {heroImageSrc ? (
+                <img
+                  src={heroImageSrc}
+                  alt="Hero profile preview"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <HiOutlineUser size={32} className="text-gray-500" />
+              )}
+            </div>
+            <div className="min-w-0 space-y-2">
+              <input
+                type="file"
+                id="hero-profile-img"
+                accept="image/*"
+                className="sr-only peer"
+                ref={heroImageInputRef}
+                onChange={(e) =>
+                  setHeroImageFile(e.target.files?.[0] || null)
+                }
+              />
+              <label
+                htmlFor="hero-profile-img"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-300 transition-colors hover:bg-cyan-500/20 peer-focus-visible:ring-2 peer-focus-visible:ring-cyan-400"
+              >
+                <HiOutlineCloudUpload />
+                Choose Image
+              </label>
+              {heroImageFile && (
+                <p className="max-w-full truncate text-xs text-gray-400">
+                  Selected: {heroImageFile.name}
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </div>

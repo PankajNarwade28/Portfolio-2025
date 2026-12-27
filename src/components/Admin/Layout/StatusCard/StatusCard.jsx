@@ -3,12 +3,15 @@ const StatusCard = ({ title, status }) => {
     status === "ONLINE" || status === "CONNECTED";
 
   return (
-    <div className="bg-white rounded-2xl shadow p-5 flex justify-between items-center w-64">
+    <div
+      data-admin-card
+      className="flex min-h-28 w-full items-center justify-between rounded-2xl border border-slate-700/70 bg-gradient-to-br from-slate-800/95 to-slate-900/95 p-5 shadow-lg shadow-black/10"
+    >
       <div>
-        <h3 className="text-gray-500 text-sm">{title}</h3>
+        <h3 className="text-sm text-slate-400">{title}</h3>
         <p
-          className={`text-lg font-bold ${
-            isActive ? "text-green-500" : "text-red-500"
+          className={`mt-1 text-lg font-bold tracking-wide ${
+            isActive ? "text-emerald-300" : "text-rose-300"
           }`}
         >
           {status}
@@ -16,11 +19,20 @@ const StatusCard = ({ title, status }) => {
       </div>
 
       <div
-        className={`w-10 h-10 flex items-center justify-center rounded-full ${
-          isActive ? "bg-green-100" : "bg-red-100"
+        aria-hidden="true"
+        className={`flex h-11 w-11 items-center justify-center rounded-full border ${
+          isActive
+            ? "border-emerald-400/20 bg-emerald-400/10"
+            : "border-rose-400/20 bg-rose-400/10"
         }`}
       >
-        ●
+        <span
+          className={`h-2.5 w-2.5 rounded-full ${
+            isActive
+              ? "bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.8)]"
+              : "bg-rose-400 shadow-[0_0_12px_rgba(251,113,133,0.65)]"
+          }`}
+        />
       </div>
     </div>
   );

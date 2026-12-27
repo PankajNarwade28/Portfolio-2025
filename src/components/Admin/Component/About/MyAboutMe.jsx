@@ -19,6 +19,7 @@ const MyAboutMe = () => {
     designation: "",
     is_available: true,
     resume_url: "",
+    profile_img: "",
   });
   const [formData, setFormData] = useState({
     full_name: "",
@@ -31,6 +32,7 @@ const MyAboutMe = () => {
     drivers: [],
   });
   const [file, setFile] = useState(null);
+  const [heroImageFile, setHeroImageFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("preview");
   const [titles, setTitles] = useState([]);
@@ -85,6 +87,20 @@ const MyAboutMe = () => {
         imageUrl = uploadRes.data.url;
       }
 
+      let heroImageUrl = personalInfo.profile_img;
+
+      if (heroImageFile) {
+        const uploadData = new FormData();
+        uploadData.append("file", heroImageFile);
+        uploadData.append("folder", "About_images");
+
+        const uploadRes = await axios.post(
+          `${API_BASE}/api/upload/image`,
+          uploadData
+        );
+        heroImageUrl = uploadRes.data.url;
+      }
+
       await axios.put(`${API_BASE}/api/aboutme`, {
         ...formData,
         profile_pic_url: imageUrl,
@@ -92,9 +108,16 @@ const MyAboutMe = () => {
 
       await axios.put(`${API_BASE}/api/personal/info`, {
         ...personalInfo,
+        profile_img: heroImageUrl,
         professional_titles: titles,
       });
 
+      setPersonalInfo((prev) => ({
+        ...prev,
+        profile_img: heroImageUrl,
+        professional_titles: titles,
+      }));
+      setHeroImageFile(null);
       toast("Profile updated successfully ✅");
     } catch (err) {
       console.error(err);
@@ -217,9 +240,12 @@ const MyAboutMe = () => {
           <MyCurrent
             formData={formData}
             setFormData={setFormData}
+            personalInfo={personalInfo}
             handleInputChange={handleInputChange}
             file={file}
             setFile={setFile}
+            heroImageFile={heroImageFile}
+            setHeroImageFile={setHeroImageFile}
             handleSubmit={handleSubmit}
             loading={loading}
           />
@@ -236,7 +262,11 @@ const MyAboutMe = () => {
         )}
 
         {activeTab === "preview" && (
-          <MyPreview formData={formData} titles={titles} />
+          <MyPreview
+            formData={formData}
+            titles={titles}
+            designation={personalInfo.designation}
+          />
         )}
 
         {activeTab === "personal" && (

@@ -877,6 +877,436 @@
   100% { filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8)); }
 }
 
+#Contact.contact-section {
+  isolation: isolate;
+  min-height: 100vh;
+  padding: clamp(5.5rem, 10vh, 7rem) 0 5rem;
+  background:
+    radial-gradient(ellipse at 10% 14%, hsl(var(--primary) / 0.08), transparent 36%),
+    radial-gradient(ellipse at 92% 82%, hsl(192 91% 42% / 0.06), transparent 34%),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+#Contact .contact-background {
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+#Contact .particle {
+  background: hsl(var(--primary));
+}
+
+#Contact .particle:nth-child(odd) {
+  background: hsl(192 91% 42%);
+}
+
+#Contact .orb-1 {
+  background: radial-gradient(circle, hsl(var(--primary)), transparent);
+}
+
+#Contact .orb-2 {
+  background: radial-gradient(circle, hsl(192 91% 42%), transparent);
+}
+
+#Contact .contact-container {
+  width: min(calc(100% - 2rem), 1240px);
+  max-width: none;
+  padding: 0;
+}
+
+#Contact .contact-header {
+  margin-bottom: 3rem;
+}
+
+#Contact .section-title {
+  margin: 0 0 0.75rem;
+  color: hsl(var(--foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+#Contact .gradient-text {
+  background: linear-gradient(110deg, hsl(var(--primary)), hsl(192 91% 42%));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#Contact .section-subtitle {
+  max-width: 42rem;
+  margin: 0 auto 1rem;
+  color: hsl(var(--muted-foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  line-height: 1.7;
+}
+
+#Contact .availability-status {
+  width: fit-content;
+  margin: 0 auto;
+  border-radius: 999px;
+  font-family: "Poppins", sans-serif;
+}
+
+#Contact .availability-status.available {
+  border-color: hsl(142 64% 38% / 0.32);
+  background: hsl(142 64% 38% / 0.1);
+  color: hsl(142 64% 30%);
+}
+
+#Contact .availability-status.unavailable {
+  border-color: hsl(var(--destructive) / 0.25);
+  background: hsl(var(--destructive) / 0.08);
+  color: hsl(var(--destructive));
+}
+
+#Contact .availability-status .status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 auto;
+}
+
+#Contact .availability-status.available .status-dot {
+  background: hsl(142 64% 38%);
+}
+
+#Contact .availability-status.unavailable .status-dot {
+  background: hsl(var(--destructive));
+}
+
+#Contact .contact-content-grid {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-bottom: 2rem;
+}
+
+#Contact .contact-info-section,
+#Contact .contact-form-section,
+#Contact .cta-section {
+  border: 1px solid hsl(var(--border));
+  border-radius: 1.1rem;
+  background: hsl(var(--card) / 0.9);
+  box-shadow: 0 12px 34px rgb(15 23 42 / 0.06);
+  backdrop-filter: blur(16px);
+}
+
+#Contact .contact-info-section,
+#Contact .contact-form-section {
+  min-width: 0;
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+}
+
+#Contact .info-section-title,
+#Contact .form-header h3,
+#Contact .cta-content h3 {
+  color: hsl(var(--foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+#Contact .info-section-subtitle,
+#Contact .form-header p,
+#Contact .cta-content p {
+  color: hsl(var(--muted-foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+#Contact .contact-info-cards {
+  gap: 0.75rem;
+  margin-bottom: 0;
+}
+
+#Contact .contact-info-card {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.9rem;
+  background: hsl(var(--background) / 0.72);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+#Contact .contact-info-card:hover {
+  border-color: var(--platform-color);
+  background: hsl(var(--primary) / 0.07);
+  box-shadow: 0 10px 26px hsl(var(--primary) / 0.1);
+}
+
+#Contact .card-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.8rem;
+  background: hsl(var(--secondary));
+}
+
+#Contact .card-icon img,
+#Contact .contact-info-card:hover .card-icon img {
+  width: 1.5rem;
+  height: 1.5rem;
+  filter: none;
+}
+
+#Contact .platform-name {
+  color: hsl(var(--foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+}
+
+#Contact .contact-text,
+#Contact .info-label {
+  color: hsl(var(--muted-foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#Contact .hover-indicator {
+  color: var(--platform-color);
+}
+
+#Contact .additional-info {
+  border-color: hsl(var(--border));
+}
+
+#Contact .info-value {
+  color: hsl(var(--foreground));
+  font-family: "Poppins", sans-serif;
+}
+
+#Contact .form-header {
+  margin-bottom: 1.5rem;
+}
+
+#Contact .form-header h3 {
+  margin-bottom: 0.5rem;
+}
+
+#Contact .form-header p {
+  margin: 0;
+}
+
+#Contact .contact-form {
+  gap: 1.1rem;
+}
+
+#Contact .form-row {
+  gap: 0.85rem;
+}
+
+#Contact .input-group label {
+  margin-bottom: 0.4rem;
+  color: hsl(var(--foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+#Contact .input-group input,
+#Contact .input-group textarea {
+  min-width: 0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid hsl(var(--input));
+  border-radius: 0.75rem;
+  background: hsl(var(--background) / 0.82);
+  color: hsl(var(--foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+#Contact .input-group input::placeholder,
+#Contact .input-group textarea::placeholder {
+  color: hsl(var(--muted-foreground) / 0.8);
+}
+
+#Contact .input-group input:focus,
+#Contact .input-group textarea:focus {
+  border-color: hsl(var(--ring));
+  background: hsl(var(--background));
+  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.15);
+}
+
+#Contact .input-group input.error,
+#Contact .input-group textarea.error {
+  border-color: hsl(var(--destructive));
+  box-shadow: 0 0 0 3px hsl(var(--destructive) / 0.12);
+}
+
+#Contact .character-count {
+  color: hsl(var(--muted-foreground));
+  font-family: "Poppins", sans-serif;
+}
+
+#Contact .error-message {
+  color: hsl(var(--destructive));
+}
+
+#Contact .send-btn {
+  min-height: 2.9rem;
+  margin-top: 0.25rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 0.8rem;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition:
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+#Contact .send-btn:hover:not(:disabled) {
+  background: hsl(var(--primary) / 0.9);
+  box-shadow: 0 8px 22px hsl(var(--primary) / 0.22);
+}
+
+#Contact .send-btn:focus-visible,
+#Contact .cta-btn:focus-visible,
+#Contact .contact-email-btn:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+
+#Contact .cta-section {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+#Contact .cta-content h3 {
+  margin: 0 0 0.5rem;
+}
+
+#Contact .cta-content p {
+  margin-bottom: 1.5rem;
+}
+
+#Contact .cta-buttons {
+  gap: 0.75rem;
+}
+
+#Contact .cta-btn {
+  min-height: 2.75rem;
+  justify-content: center;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.8rem;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+#Contact .cta-btn.primary {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+#Contact .cta-btn.primary:hover {
+  background: hsl(var(--primary) / 0.9);
+  box-shadow: 0 8px 22px hsl(var(--primary) / 0.2);
+}
+
+#Contact .cta-btn.secondary {
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+}
+
+#Contact .cta-btn.secondary:hover {
+  border-color: hsl(var(--primary) / 0.4);
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+@media (max-width: 700px) {
+  #Contact.contact-section {
+    padding-top: 5rem;
+  }
+
+  #Contact .contact-container {
+    width: min(calc(100% - 1.5rem), 1240px);
+  }
+
+  #Contact .contact-content-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  #Contact .contact-header {
+    margin-bottom: 2rem;
+  }
+
+  #Contact .contact-info-card {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  #Contact .cta-buttons {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 420px) {
+  #Contact .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #Contact .cta-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #Contact .cta-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #Contact .contact-background,
+  #Contact .particle,
+  #Contact .gradient-orb,
+  #Contact .status-dot,
+  #Contact .animated-svg-spinner,
+  #Contact .spinner-path {
+    animation: none;
+  }
+
+  #Contact .contact-info-card,
+  #Contact .send-btn,
+  #Contact .cta-btn,
+  #Contact .input-group input,
+  #Contact .input-group textarea {
+    transition: none;
+  }
+}
+
 @keyframes fadeIn {
   from { opacity: 0; transform: scale(0.95); }
   to { opacity: 1; transform: scale(1); }

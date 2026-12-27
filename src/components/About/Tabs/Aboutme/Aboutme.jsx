@@ -3,6 +3,8 @@ import axios from "axios";
 import "./Aboutme.css";
 import Loading from "../LoadingEmpty/Loading";
 import Empty from "../LoadingEmpty/Empty";
+import { Badge } from "../../../ui/badge";
+import { Button } from "../../../ui/button";
 const API_BASE = process.env.REACT_APP_API_URL;
 console.log("API Base URL:", API_BASE);
 
@@ -73,9 +75,9 @@ const AboutMe = () => {
               <h4>What Drives Me</h4>
               <div className="interest-tags">
                 {profile.drivers.map((tag, i) => (
-                  <span key={i} className="interest-tag">
+                  <Badge key={i} variant="secondary" className="interest-tag">
                     {tag}
-                  </span>
+                  </Badge>
                 ))}
               </div>
             </div>
@@ -94,9 +96,9 @@ const AboutMe = () => {
             </div>
             <div className="card-footer">
               <h4>{profile.full_name}</h4>
-              <p>{profile.current_role}</p>
+              <p>{profile.designation}</p>
               <div className="quick-connect">
-                <button className="connect-btn">Let's Connect</button>
+                <Button className="connect-btn">Let's Connect</Button>
               </div>
             </div>
           </div>

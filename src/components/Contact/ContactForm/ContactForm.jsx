@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react"; 
 import axios from "axios"; 
+import { Button } from "../../ui/button";
 const API_BASE = process.env.REACT_APP_API_URL;
 
 // ContactForm component now accepts setLoading and toast as props
@@ -146,7 +147,7 @@ const ContactForm = ({ setLoading, toast }) => {
             <span className="error-message">{errors.message}</span>
           )}
         </div>
-        <button type="submit" disabled={false} className="send-btn">
+        <Button type="submit" variant="default" disabled={false} className="send-btn">
           <span>Send Message</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
             <path
@@ -157,7 +158,7 @@ const ContactForm = ({ setLoading, toast }) => {
               strokeLinejoin="round"
             />
           </svg>
-        </button>
+        </Button>
       </form>
     </div>
   );

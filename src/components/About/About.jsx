@@ -1,6 +1,8 @@
 import React, { useState } from "react";
+import { CodeXml, GraduationCap, Trophy, UserRound } from "lucide-react";
 import "./About.css";  
 import "./style.css"
+import { Button } from "../ui/button";
 import { Skills } from "./Tabs/Skills/Skills"; 
 import { Achievement } from "./Tabs/Achievement/Achievement";
 import AboutMe from "./Tabs/Aboutme/Aboutme";
@@ -30,19 +32,21 @@ export const About = () => {
       <div className="section-navigation">
         <div className="nav-container-about">
           {[
-            { id: 'about', label: 'About Me', icon: '👨‍💻' },
-            { id: 'skills', label: 'Skills', icon: '🛠️' },
-            { id: 'education', label: 'Education', icon: '🎓' },
-            { id: 'achievements', label: 'Achievements', icon: '🏆' }
+            { id: 'about', label: 'About Me', Icon: UserRound },
+            { id: 'skills', label: 'Skills', Icon: CodeXml },
+            { id: 'education', label: 'Education', Icon: GraduationCap },
+            { id: 'achievements', label: 'Achievements', Icon: Trophy }
           ].map((tab) => (
-            <button
+            <Button
               key={tab.id}
+              variant="ghost"
               className={`nav-tab ${activeTab === tab.id ? 'active' : ''}`}
               onClick={() => handleTabClick(tab.id)}
+              aria-pressed={activeTab === tab.id}
             >
-              <span className="tab-icon">{tab.icon}</span>
+              <tab.Icon className="tab-icon" aria-hidden="true" />
               <span className="tab-label">{tab.label}</span>
-            </button>
+            </Button>
           ))}
         </div>
       </div>
