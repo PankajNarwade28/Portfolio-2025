@@ -1,53 +1,39 @@
-import React, { useEffect, useState } from "react"; 
+import React, { useCallback } from "react";
 import "./Education.css";
-import Loading from "../LoadingEmpty/Loading";
 import Empty from "../LoadingEmpty/Empty";
 import axios from "axios";
+import AboutLoadingSkeleton from "../../AboutLoadingSkeleton";
+import { useCachedAboutData } from "../../aboutDataCache";
 const API_BASE = process.env.REACT_APP_API_URL;
 
 const EducationSection = () => {
-  const [education, setEducation] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchEducation();
+  const fetchEducation = useCallback(async () => {
+    const format = await axios.get(`${API_BASE}/api/education`);
+    return format.data.map((edu) => ({
+      id: edu.id,
+      degree: edu.degree,
+      institution: edu.college_name,
+      field_of_study: edu.field_of_study,
+      location: edu.location,
+      duration: `${edu.start_year}-${edu.end_year || "Present"}`,
+      grade: `${edu.grade_type || ""}: ${edu.grade_value || ""} ${edu.grade_extra ? `(${edu.grade_extra})` : ""}`,
+      status: edu.is_current ? "current" : "completed",
+      description: edu.specialization,
+    }));
   }, []);
+  const { data: education, loading, retry } = useCachedAboutData(
+    "education",
+    fetchEducation,
+  );
 
-  const fetchEducation = async () => {
-    setLoading(true);
-    try { 
-      const format = await axios.get(`${API_BASE}/api/education`);
+  if (loading) return <AboutLoadingSkeleton variant="education" />;
 
-      // 🔁 Transform DB → UI format
-      const formatted = format.data.map((edu) => ({
-        id: edu.id,
-        degree: edu.degree,
-        institution: edu.college_name,
-        field_of_study: edu.field_of_study,
-        location: edu.location,
-        duration: `${edu.start_year}-${edu.end_year || "Present"}`,
-        grade: `${edu.grade_type || ""}: ${edu.grade_value || ""} ${edu.grade_extra ? `(${edu.grade_extra})` : ""}`,
-        status: edu.is_current ? "current" : "completed",
-        description: edu.specialization,
-      }));
-
-      setEducation(formatted);
-    } catch (err) {
-      console.error("Error fetching education:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-  if (loading) {
-    return <Loading message="Loading Education..." />;
-  }
-
-  if (!education.length) {
+  if (!education?.length) {
     return (
       <Empty
         title="No education records found."
         description="Check Backend on Hosting Platform or Database."
-        onRetry={fetchEducation}
+        onRetry={retry}
       />
     );
   }

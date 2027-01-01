@@ -1,38 +1,29 @@
 import React from "react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import {  getSkillPrintStatement } from "../../../../util/data";
 import { getSkillCategoryIcon } from "../../../../util/skillCategoryIcons";
 import axios from "axios";
 import "./Skills.css";
-import Loading from "../LoadingEmpty/Loading";
 import Empty from "../LoadingEmpty/Empty";
+import AboutLoadingSkeleton from "../../AboutLoadingSkeleton";
+import { useCachedAboutData } from "../../aboutDataCache";
 const API_BASE = process.env.REACT_APP_API_URL;
 
 // Skills component now accepts `activeTab` as a prop
 export const Skills = ({ activeTab }) => {
   const [visibleSkills, setVisibleSkills] = useState({});
-  const [skillsData, setSkillsData] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  // 1. Fetch Data Effect
-  useEffect(() => {
-    fetchSkills();
-  }, []);
-  const fetchSkills = async () => {
-    try {
-      setLoading(true);
-      const res = await axios.get(`${API_BASE}/api/skills`);
-      setSkillsData(res.data);
-    } catch (error) {
-      console.error("Error fetching skills:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const fetchSkills = useCallback(
+    () => axios.get(`${API_BASE}/api/skills`).then((res) => res.data),
+    [],
+  );
+  const { data: skillsData, loading, retry } = useCachedAboutData(
+    "skills",
+    fetchSkills,
+  );
   // 2. Animation Effect (The Robust Part)
   useEffect(() => {
     // Only proceed if we are on the skills tab AND loading is finished
-    if (activeTab !== "skills" || loading || !skillsData.length) {
+    if (activeTab !== "skills" || loading || !skillsData?.length) {
       return;
     }
 
@@ -65,13 +56,13 @@ export const Skills = ({ activeTab }) => {
     };
   }, [activeTab, loading, skillsData]); // Re-run when loading finishes or data changes
 
-  if (loading) return <Loading message="Loading Skill Section..." />;
-  if (skillsData.length === 0)
+  if (loading) return <AboutLoadingSkeleton variant="skills" />;
+  if (!skillsData?.length)
     return (
       <Empty
         title="No Skills Found"
         description="It seems the Skill section is currently empty."
-        onRetry={fetchSkills}
+        onRetry={retry}
       />
     );
   return (

@@ -1,40 +1,30 @@
-import { useEffect, useState } from "react";
+import { useCallback } from "react";
 import axios from "axios";
 import "./Aboutme.css";
-import Loading from "../LoadingEmpty/Loading";
 import Empty from "../LoadingEmpty/Empty";
 import { Badge } from "../../../ui/badge";
 import { Button } from "../../../ui/button";
+import AboutLoadingSkeleton from "../../AboutLoadingSkeleton";
+import { useCachedAboutData } from "../../aboutDataCache";
 const API_BASE = process.env.REACT_APP_API_URL;
-console.log("API Base URL:", API_BASE);
 
 const AboutMe = () => {
-  const [profile, setProfile] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const fetchProfile = async () => {
-    try {
-      setLoading(true);
+  const fetchProfile = useCallback(
+    () => axios.get(`${API_BASE}/api/aboutme`).then((res) => res.data || {}),
+    [],
+  );
+  const { data: profile, loading, retry } = useCachedAboutData(
+    "profile",
+    fetchProfile,
+  );
 
-      const res = await axios.get(`${API_BASE}/api/aboutme`);
-
-      setProfile(res.data || {});
-    } catch (err) {
-      console.error("Connection Interrupted:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-  useEffect(() => {
-    fetchProfile();
-  }, []);
-
-  if (loading) return <Loading message="Loading About Me..." />;
+  if (loading) return <AboutLoadingSkeleton variant="about" />;
   if (!profile)
     return (
       <Empty
         title="No Profile Found"
         description="It seems the profile information is currently unavailable."
-        onRetry={fetchProfile}
+        onRetry={retry}
       />
     );
 

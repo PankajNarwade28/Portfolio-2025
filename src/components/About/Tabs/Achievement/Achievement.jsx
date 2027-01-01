@@ -1,40 +1,30 @@
-import React from "react";
+import React, { useCallback } from "react";
 import "./Achievement.css";
 import axios from "axios";
 import Empty from "../LoadingEmpty/Empty";
-import Loading from "../LoadingEmpty/Loading";
+import AboutLoadingSkeleton from "../../AboutLoadingSkeleton";
+import { useCachedAboutData } from "../../aboutDataCache";
 const API_BASE = process.env.REACT_APP_API_URL; 
 export const Achievement = () => {
-  const [achievements, setAchievements] = React.useState([]);
-  const [loading, setLoading] = React.useState(true);
-
-  const fetchAchievements = async () => {
-    setLoading(true);
-    try {
-      const response = await axios.get(`${API_BASE}/api/achievements`);
-      setAchievements(response.data);
-      console.log("Fetched achievements:", response.data);
-    } catch (error) {
-      console.error("Error fetching achievements:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  React.useEffect(() => {
-    fetchAchievements();
-  }, []);
+  const fetchAchievements = useCallback(
+    () => axios.get(`${API_BASE}/api/achievements`).then((response) => response.data),
+    [],
+  );
+  const { data: achievements, loading, retry } = useCachedAboutData(
+    "achievements",
+    fetchAchievements,
+  );
 
   if (loading) {
-    return <Loading message="Loading Achievements" />;
+    return <AboutLoadingSkeleton variant="achievements" />;
   }
 
-  if (!achievements.length) {
+  if (!achievements?.length) {
     return (
       <Empty
         title="No achievements found."
         description="Check Backend on Hosting Platform or Database."
-        onRetry={fetchAchievements}
+        onRetry={retry}
       />
     );
   }

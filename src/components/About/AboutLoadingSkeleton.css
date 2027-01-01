@@ -1,0 +1,166 @@
+.about-loading-skeleton {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 24rem;
+  margin: 0 auto;
+  padding: 1rem 2rem 2rem;
+  color: hsl(var(--foreground));
+}
+
+.about-skeleton-heading {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  margin: 0 auto 2rem;
+}
+
+.about-skeleton-line,
+.about-skeleton-avatar {
+  display: block;
+  max-width: 100%;
+  border-radius: 0.6rem;
+  background: linear-gradient(
+    100deg,
+    hsl(var(--muted)) 20%,
+    hsl(var(--accent)) 45%,
+    hsl(var(--muted)) 70%
+  );
+  background-size: 220% 100%;
+  animation: about-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.about-skeleton-line {
+  height: 0.9rem;
+}
+
+.about-skeleton-underline {
+  height: 0.25rem;
+  border-radius: 9999px;
+  background: hsl(var(--primary) / 0.45);
+  animation: none;
+}
+
+.about-skeleton-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(15rem, 1fr);
+  gap: 2rem;
+}
+
+.about-skeleton-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+  background: hsl(var(--card) / 0.78);
+}
+
+.about-skeleton-intro {
+  min-height: 25rem;
+  justify-content: center;
+}
+
+.about-skeleton-profile {
+  min-height: 25rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-skeleton-avatar {
+  width: clamp(9rem, 15vw, 12.5rem);
+  aspect-ratio: 1;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+}
+
+.about-skeleton-stats,
+.about-skeleton-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.about-skeleton-stats .about-skeleton-line {
+  width: 5rem !important;
+  height: 3rem;
+}
+
+.about-skeleton-tags .about-skeleton-line {
+  width: 5rem !important;
+  height: 2rem;
+  border-radius: 9999px;
+}
+
+.about-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.about-skeleton-skills .about-skeleton-panel {
+  min-height: 15rem;
+}
+
+.about-skeleton-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.about-skeleton-list .about-skeleton-panel {
+  min-height: 10rem;
+}
+
+.about-skeleton-achievements .about-skeleton-panel {
+  min-height: 13rem;
+}
+
+.about-skeleton-summary {
+  min-height: 9rem;
+  margin-top: 1.5rem;
+}
+
+@keyframes about-skeleton-shimmer {
+  to {
+    background-position-x: -220%;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-loading-skeleton {
+    padding: 1rem;
+  }
+
+  .about-skeleton-about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .about-skeleton-intro,
+  .about-skeleton-profile {
+    min-height: 18rem;
+  }
+
+  .about-skeleton-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .about-skeleton-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-skeleton-skills .about-skeleton-panel,
+  .about-skeleton-achievements .about-skeleton-panel {
+    min-height: 10rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-skeleton-line,
+  .about-skeleton-avatar {
+    animation: none;
+  }
+}
