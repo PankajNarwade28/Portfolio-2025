@@ -209,7 +209,7 @@ const MyAboutMe = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#0b0f1a] text-white py-6 sm:py-10 md:py-12 px-4">
+    <div className="text-white py-6 sm:py-10 md:py-12 px-4">
       <div className="mx-auto space-y-10">
         <header className="flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6 text-center md:text-left">
           <h1 className="text-4xl font-black bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent tracking-tight">

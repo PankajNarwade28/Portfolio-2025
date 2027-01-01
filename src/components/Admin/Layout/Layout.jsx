@@ -4,6 +4,7 @@ import Snowfall from "react-snowfall";
 import { Outlet, useLocation } from "react-router-dom";
 import { useEffect, useRef } from "react";
 import { useTheme } from "../../ThemeProvider/ThemeProvider";
+import AdminCursorGrid from "./AdminCursorGrid";
 import "../Admin.css";
 
 const SIDEBAR_WIDTH = "w-16 sm:w-20 lg:w-64";
@@ -58,6 +59,7 @@ const Layout = ({ user, onLogout }) => {
         color={theme === "dark" ? "#dee4fd" : "#64748b"}
         className="!fixed inset-0 pointer-events-none z-50"
       />
+      <AdminCursorGrid theme={theme} />
     </div>
   );
 };

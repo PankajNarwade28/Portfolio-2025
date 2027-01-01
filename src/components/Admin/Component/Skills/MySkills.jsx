@@ -335,7 +335,7 @@ const ManageSkills = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0a0e27] via-[#1a1f3a] to-[#0a0e27] text-gray-100 p-6">
+    <div className="text-gray-100 p-6">
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
         <div className="flex items-center justify-between mb-12">
@@ -355,7 +355,7 @@ const ManageSkills = () => {
         {/* Forms Container */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
           {/* Add Category Card */}
-          <div className="bg-cyan-900/20 border border-cyan-500/20 rounded-2xl p-6">
+          <div className="bg-slate-900/90 border border-cyan-500/20 rounded-2xl p-6">
             <h2 className="text-xl font-bold text-cyan-400 mb-4 flex items-center gap-2">
               <Award size={20} /> Add Category
             </h2>
@@ -364,7 +364,7 @@ const ManageSkills = () => {
               placeholder="Title"
               value={newCategory}
               onChange={(e) => setNewCategory(e.target.value)}
-              className="w-full bg-white/5 border border-gray-600/30 rounded-lg px-4 py-3 mb-4"
+              className="w-full bg-slate-900/80 border border-gray-600/30 rounded-lg px-4 py-3 mb-4"
             />
             <label className="text-sm text-gray-300 mb-2 block">
               Category Icon
@@ -387,7 +387,7 @@ const ManageSkills = () => {
           </div>
 
           {/* Add Skill Card */}
-          <div className="bg-purple-900/20 border border-purple-500/20 rounded-2xl p-6">
+          <div className="bg-slate-900/90 border border-purple-500/20 rounded-2xl p-6">
             <h2 className="text-xl font-bold text-purple-400 mb-4 flex items-center gap-2">
               <Code size={20} /> Add Skill
             </h2>
@@ -398,7 +398,7 @@ const ManageSkills = () => {
                 onChange={(e) =>
                   setNewSkill({ ...newSkill, skill_name: e.target.value })
                 }
-                className="bg-white/5 border border-gray-600/30 rounded-lg px-3 py-2"
+                className="bg-slate-900/80 border border-gray-600/30 rounded-lg px-3 py-2"
               />
               <input
                 placeholder="Percentage"
@@ -406,7 +406,7 @@ const ManageSkills = () => {
                 onChange={(e) =>
                   setNewSkill({ ...newSkill, percentage: e.target.value })
                 }
-                className="bg-white/5 border border-gray-600/30 rounded-lg px-3 py-2"
+                className="bg-slate-900/80 border border-gray-600/30 rounded-lg px-3 py-2"
               />
               <input
                 placeholder="Emoji"
@@ -414,7 +414,7 @@ const ManageSkills = () => {
                 onChange={(e) =>
                   setNewSkill({ ...newSkill, emoji: e.target.value })
                 }
-                className="bg-white/5 border border-gray-600/30 rounded-lg px-3 py-2"
+                className="bg-slate-900/80 border border-gray-600/30 rounded-lg px-3 py-2"
               />
               <select
                 value={newSkill.category_id}
@@ -436,7 +436,7 @@ const ManageSkills = () => {
                 onChange={(e) =>
                   setNewSkill({ ...newSkill, print_statement: e.target.value })
                 }
-                className="col-span-2 bg-white/5 border border-gray-600/30 rounded-lg px-3 py-2"
+                className="col-span-2 bg-slate-900/80 border border-gray-600/30 rounded-lg px-3 py-2"
               ></textarea>
             </div>
             <button
@@ -456,7 +456,7 @@ const ManageSkills = () => {
             {data.map((cat) => (
               <div
                 key={cat.id}
-                className="bg-white/5 border border-gray-700/30 rounded-2xl p-6"
+                className="bg-slate-900/80 border border-gray-700/30 rounded-2xl p-6"
               >
                 <div className="flex justify-between items-center mb-6">
                   <div className="flex items-center gap-4">
@@ -520,7 +520,7 @@ const ManageSkills = () => {
                               <div
                                 ref={provided.innerRef}
                                 {...provided.draggableProps} // container stays draggable
-                                className={`flex items-center justify-between p-4 bg-white/5 border rounded-xl transition-colors ${
+                                className={`flex items-center justify-between p-4 bg-slate-900/80 border rounded-xl transition-colors ${
                                   snapshot.isDragging
                                     ? "border-cyan-500 bg-cyan-500/10"
                                     : "border-gray-700/20"

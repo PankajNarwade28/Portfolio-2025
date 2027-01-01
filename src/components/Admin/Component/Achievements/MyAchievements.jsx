@@ -111,7 +111,7 @@ const MyAchievements = () => {
     );
   }
   return (
-    <div className="min-h-screen bg-[#0b0f1a] text-white p-6 md:p-12 font-sans">
+    <div className="text-white p-6 md:p-12 font-sans">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
         {/* FORM COLUMN */}
         <div className="lg:col-span-5">

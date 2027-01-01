@@ -9,18 +9,17 @@ const Loading = ({ message = "Synchronizing Data..." }) => {
       aria-busy="true"
     >
       <div className="admin-loading-card">
-        <div className="admin-loading-indicator" aria-hidden="true">
-          <span className="admin-loading-orbit" />
-          <span className="admin-loading-glow" />
-          <span className="admin-loading-core" />
+        <div className="admin-loading-stage" aria-hidden="true">
+          <span className="admin-loading-drop admin-loading-drop--one" />
+          <span className="admin-loading-drop admin-loading-drop--two" />
+          <span className="admin-loading-drop admin-loading-drop--three" />
+          <span className="admin-loading-ripple admin-loading-ripple--one" />
+          <span className="admin-loading-ripple admin-loading-ripple--two" />
         </div>
 
         <div className="admin-loading-copy">
           <span className="admin-loading-label">Live Connection</span>
           <h2>{message}</h2>
-          <div className="admin-loading-progress" aria-hidden="true">
-            <span />
-          </div>
         </div>
       </div>
     </div>

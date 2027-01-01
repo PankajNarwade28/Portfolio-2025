@@ -178,7 +178,7 @@ const MyProjects = () => {
     );
   }
   return (
-    <div className="p-2 text-white relative min-h-screen">
+    <div className="p-2 text-white relative">
       {/* HEADER / ADD BUTTON */}
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold">Projects</h1>

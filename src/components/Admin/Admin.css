@@ -1,4 +1,6 @@
 .admin-shell {
+  --admin-grid-line: rgba(226, 232, 240, 0.075);
+  --admin-grid-highlight: rgba(226, 232, 240, 0.035);
   height: 100vh;
   height: 100dvh;
   min-height: 100vh;
@@ -6,8 +8,27 @@
   color-scheme: dark;
   color: #e2e8f0;
   background:
-    radial-gradient(ellipse at 80% -10%, rgba(8, 145, 178, 0.14), transparent 38%),
-    #070b16;
+    radial-gradient(
+      ellipse at 57% 42%,
+      var(--admin-grid-highlight),
+      transparent 42%
+    ),
+    linear-gradient(
+      to right,
+      var(--admin-grid-line) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      var(--admin-grid-line) 1px,
+      transparent 1px
+    ),
+    #090909;
+  background-size:
+    100% 100%,
+    75px 75px,
+    75px 75px,
+    100% 100%;
 }
 
 .admin-shell.admin-light {
@@ -17,11 +38,32 @@
   --admin-text: #0f172a;
   --admin-muted: #475569;
   --admin-border: #cbd5e1;
+  --admin-grid-line: rgba(51, 65, 85, 0.1);
+  --admin-grid-highlight: rgba(71, 85, 105, 0.045);
   color-scheme: light;
   color: var(--admin-text);
   background:
-    radial-gradient(ellipse at 80% -10%, rgba(14, 116, 144, 0.1), transparent 38%),
+    radial-gradient(
+      ellipse at 57% 42%,
+      var(--admin-grid-highlight),
+      transparent 42%
+    ),
+    linear-gradient(
+      to right,
+      var(--admin-grid-line) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      var(--admin-grid-line) 1px,
+      transparent 1px
+    ),
     var(--admin-page);
+  background-size:
+    100% 100%,
+    75px 75px,
+    75px 75px,
+    100% 100%;
 }
 
 .admin-shell,
@@ -38,16 +80,21 @@
   scroll-padding-block: 1rem;
   scrollbar-color: rgba(100, 116, 139, 0.55) transparent;
   scrollbar-width: thin;
-  background:
-    radial-gradient(ellipse at 10% 0%, rgba(30, 64, 175, 0.08), transparent 38%),
-    transparent;
+  background: transparent;
 }
 
 .admin-shell.admin-light .admin-content {
   scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
-  background:
-    radial-gradient(ellipse at 10% 0%, rgba(59, 130, 246, 0.06), transparent 38%),
-    transparent;
+  background: transparent;
+}
+
+.admin-cursor-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
 }
 
 .admin-shell.admin-light [class*="bg-slate-950"],
@@ -327,13 +374,12 @@
 }
 
 .admin-loading-screen {
-  --loading-surface: rgba(15, 23, 42, 0.84);
-  --loading-border: rgba(148, 163, 184, 0.18);
+  --loading-surface: rgba(15, 23, 42, 0.88);
+  --loading-border: rgba(148, 163, 184, 0.2);
   --loading-text: #e2e8f0;
   --loading-accent: #45cba7;
-  --loading-accent-soft: rgba(69, 203, 167, 0.18);
-  --loading-accent-glow: rgba(69, 203, 167, 0.7);
-  --loading-track: rgba(69, 203, 167, 0.14);
+  --loading-accent-light: #67e8d0;
+  --loading-accent-glow: rgba(69, 203, 167, 0.48);
   display: grid;
   min-height: 60vh;
   place-items: center;
@@ -346,13 +392,12 @@
 }
 
 .admin-shell.admin-light .admin-loading-screen {
-  --loading-surface: rgba(255, 255, 255, 0.9);
+  --loading-surface: rgba(255, 255, 255, 0.94);
   --loading-border: #cbd5e1;
   --loading-text: #0f172a;
   --loading-accent: #0f766e;
-  --loading-accent-soft: rgba(15, 118, 110, 0.18);
-  --loading-accent-glow: rgba(15, 118, 110, 0.7);
-  --loading-track: rgba(15, 118, 110, 0.14);
+  --loading-accent-light: #2dd4bf;
+  --loading-accent-glow: rgba(15, 118, 110, 0.35);
   border-color: rgba(148, 163, 184, 0.3);
   background:
     radial-gradient(ellipse at 50% 0%, rgba(13, 148, 136, 0.1), transparent 55%),
@@ -362,9 +407,10 @@
 .admin-loading-card {
   display: flex;
   width: min(100%, 30rem);
+  flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
-  padding: clamp(1.5rem, 5vw, 2.25rem);
+  gap: 0.85rem;
+  padding: clamp(1.5rem, 5vw, 2rem);
   border: 1px solid var(--loading-border);
   border-radius: 1.25rem;
   background: var(--loading-surface);
@@ -376,44 +422,65 @@
   box-shadow: 0 20px 48px rgba(15, 23, 42, 0.1);
 }
 
-.admin-loading-indicator {
+.admin-loading-stage {
   position: relative;
-  display: grid;
-  width: 3.5rem;
-  height: 3.5rem;
-  flex: 0 0 auto;
-  place-items: center;
+  width: 5.5rem;
+  height: 4.75rem;
+  overflow: hidden;
 }
 
-.admin-loading-orbit {
+.admin-loading-drop {
   position: absolute;
-  inset: 0;
-  border: 3px solid var(--loading-accent-soft);
-  border-top-color: var(--loading-accent);
-  border-radius: 9999px;
-  animation: admin-loading-spin 1s linear infinite;
-}
-
-.admin-loading-glow {
-  position: absolute;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 9999px;
-  background: var(--loading-accent-soft);
-  filter: blur(5px);
-  animation: admin-loading-pulse 1.8s ease-in-out infinite;
-}
-
-.admin-loading-core {
+  top: 0;
   width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 9999px;
-  background: var(--loading-accent);
-  box-shadow: 0 0 18px var(--loading-accent-glow);
+  height: 0.95rem;
+  border-radius: 55% 55% 55% 8%;
+  background: linear-gradient(
+    145deg,
+    var(--loading-accent-light),
+    var(--loading-accent) 72%
+  );
+  box-shadow: 0 2px 10px var(--loading-accent-glow);
+  opacity: 0;
+  transform: rotate(-45deg);
+  animation: admin-loading-drop 1.35s ease-in infinite;
+}
+
+.admin-loading-drop--one {
+  left: 18%;
+  animation-delay: 0s;
+}
+
+.admin-loading-drop--two {
+  left: 45%;
+  animation-delay: 0.45s;
+}
+
+.admin-loading-drop--three {
+  left: 72%;
+  animation-delay: 0.9s;
+}
+
+.admin-loading-ripple {
+  position: absolute;
+  bottom: 0.35rem;
+  left: 50%;
+  width: 2.7rem;
+  height: 0.55rem;
+  border: 2px solid var(--loading-accent);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.45);
+  animation: admin-loading-ripple 1.35s ease-out infinite;
+}
+
+.admin-loading-ripple--two {
+  animation-delay: 0.45s;
 }
 
 .admin-loading-copy {
   min-width: 0;
+  text-align: center;
 }
 
 .admin-loading-label {
@@ -434,44 +501,40 @@
   letter-spacing: -0.02em;
 }
 
-.admin-loading-progress {
-  width: min(12rem, 100%);
-  height: 3px;
-  margin-top: 1.1rem;
-  overflow: hidden;
-  border-radius: 9999px;
-  background: var(--loading-track);
-}
+@keyframes admin-loading-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-0.4rem) rotate(-45deg) scale(0.7);
+  }
 
-.admin-loading-progress span {
-  display: block;
-  width: 38%;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--loading-accent);
-  animation: admin-loading-progress 1.7s ease-in-out infinite;
-}
+  18% {
+    opacity: 1;
+  }
 
-@keyframes admin-loading-spin {
-  to {
-    transform: rotate(360deg);
+  68% {
+    opacity: 1;
+    transform: translateY(2.9rem) rotate(-45deg) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(3.35rem) rotate(-45deg) scale(0.75);
   }
 }
 
-@keyframes admin-loading-pulse {
-  50% {
-    opacity: 0.5;
-    transform: scale(0.8);
-  }
-}
-
-@keyframes admin-loading-progress {
-  from {
-    transform: translateX(-110%);
+@keyframes admin-loading-ripple {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.35);
   }
 
-  to {
-    transform: translateX(280%);
+  48% {
+    opacity: 0.65;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(1.2);
   }
 }
 
@@ -489,6 +552,17 @@
   .admin-shell,
   .admin-content {
     scroll-behavior: auto;
+  }
+
+  .admin-loading-drop {
+    top: 1.7rem;
+    opacity: 1;
+    transform: rotate(-45deg);
+  }
+
+  .admin-loading-ripple {
+    opacity: 0.55;
+    transform: translateX(-50%) scale(1);
   }
 
   .admin-shell *,

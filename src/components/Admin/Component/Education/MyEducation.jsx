@@ -125,7 +125,7 @@ const ManageEducation = () => {
     return <Empty title="No education history found." description="Please check Database or Backend Hosting for Education Data." onRetry={fetchEducation} />;
 
   return (
-    <div className="min-h-screen bg-[#0b0f1a] text-white p-6 md:p-10 font-sans">
+    <div className="text-white p-6 md:p-10 font-sans">
       <div className="max-w-6xl mx-auto space-y-8">
         {/* Header */}
         <header className="flex justify-between items-end border-b border-white/5 pb-6">
