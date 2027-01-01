@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import axios from "../../../../api/axiosInstance";
+import axios from "axios";
 import {
   HiOutlinePlus,
   HiOutlineTrash,

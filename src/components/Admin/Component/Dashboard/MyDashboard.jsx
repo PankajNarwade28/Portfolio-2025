@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "../../../../api/axiosInstance";
+import axios from "axios"; 
 import StatusCard from "../../Layout/StatusCard/StatusCard";
 import { HiOutlineAcademicCap, HiOutlineBriefcase, HiOutlineMail } from "react-icons/hi";
 

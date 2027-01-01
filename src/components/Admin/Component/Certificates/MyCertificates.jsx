@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "../../../../api/axiosInstance";
+import axios from "axios";
 import { toast } from "sonner";
 import { HiOutlineTrash, HiOutlinePencil } from "react-icons/hi";
 import { LoaderCircle } from "lucide-react";

@@ -6,7 +6,7 @@ import {
   HiOutlineDatabase,
   HiOutlinePlusCircle,
 } from "react-icons/hi";
-import axios from "../../../../api/axiosInstance";
+import axios from "axios";
 import Loading from "../LoadingEmpty/MyLoading";
 import Empty from "../LoadingEmpty/MyEmpty";
 import { toast } from "sonner";
