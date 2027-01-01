@@ -1,4 +1,6 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
+import { createPortal } from "react-dom";
+import { useTheme } from "../ThemeProvider/ThemeProvider";
 import "./PDFViewerModal.css";
 
 /**
@@ -23,10 +25,23 @@ export const PDFViewerModal = ({
   showDownload = true,
   customStyles = {}
 }) => {
+  const { theme } = useTheme();
+  const viewerFrameRef = useRef(null);
   const [viewerType, setViewerType] = useState('google'); // 'google', 'native', or 'fallback'
   const [isLoading, setIsLoading] = useState(true);
+  const [actionMessage, setActionMessage] = useState("");
   const normalizedPdfUrl = typeof pdfUrl === "string" ? pdfUrl.trim() : "";
   const hasValidPdfUrl = normalizedPdfUrl.length > 0;
+
+  const getFullPdfUrl = useCallback(() => {
+    if (!hasValidPdfUrl) {
+      return "";
+    }
+
+    return /^https?:\/\//i.test(normalizedPdfUrl)
+      ? normalizedPdfUrl
+      : `${window.location.origin}${normalizedPdfUrl.startsWith('/') ? '' : '/'}${normalizedPdfUrl}`;
+  }, [hasValidPdfUrl, normalizedPdfUrl]);
 
   const detectBestViewer = useCallback(() => {
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
@@ -92,26 +107,77 @@ export const PDFViewerModal = ({
   const handleDownload = () => {
     if (!hasValidPdfUrl) return;
 
-    const link = document.createElement('a');
-    link.href = normalizedPdfUrl;
-    link.download = downloadFileName;
-    link.target = '_blank';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    setActionMessage("");
+    const pdfUrl = getFullPdfUrl();
+
+    fetch(pdfUrl, { mode: "cors", credentials: "omit" })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`PDF download failed with status ${response.status}`);
+        }
+        return response.blob();
+      })
+      .then((pdfBlob) => {
+        const blobUrl = URL.createObjectURL(pdfBlob);
+        const link = document.createElement("a");
+        link.href = blobUrl;
+        link.download = downloadFileName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+        setActionMessage("Download started.");
+      })
+      .catch(() => {
+        const link = document.createElement("a");
+        link.href = pdfUrl;
+        link.download = downloadFileName;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setActionMessage(
+          "Opened the PDF in a new tab. Use your browser's download control to save it.",
+        );
+      });
   };
 
   const handlePrint = () => {
     if (!hasValidPdfUrl) return;
 
-    const iframe = document.querySelector('.pdf-viewer-iframe');
-    if (iframe && iframe.contentWindow) {
+    setActionMessage("");
+    if (viewerFrameRef.current?.contentWindow) {
       try {
-        iframe.contentWindow.print();
-      } catch (e) {
-        // Fallback: open in new window and print
-        window.open(normalizedPdfUrl, '_blank');
+        viewerFrameRef.current.contentWindow.focus();
+        viewerFrameRef.current.contentWindow.print();
+        return;
+      } catch {
+        // Fall through to the browser's PDF tab when the embedded viewer blocks printing.
       }
+    }
+
+    const printWindow = window.open(getFullPdfUrl(), "_blank");
+    if (printWindow) {
+      printWindow.opener = null;
+      printWindow.addEventListener(
+        "load",
+        () => {
+          try {
+            printWindow.print();
+          } catch {
+            setActionMessage(
+              "The PDF opened in a new tab. Use your browser's print command there.",
+            );
+          }
+        },
+        { once: true },
+      );
+      setActionMessage("Opening the print dialog...");
+    } else {
+      setActionMessage(
+        "Your browser blocked the print tab. Allow pop-ups and try again.",
+      );
     }
   };
 
@@ -120,9 +186,7 @@ export const PDFViewerModal = ({
       return "";
     }
 
-    const fullUrl = /^https?:\/\//i.test(normalizedPdfUrl)
-      ? normalizedPdfUrl
-      : `${window.location.origin}${normalizedPdfUrl.startsWith('/') ? '' : '/'}${normalizedPdfUrl}`;
+    const fullUrl = getFullPdfUrl();
 
     switch(viewerType) {
       case 'mobile':
@@ -140,19 +204,34 @@ export const PDFViewerModal = ({
 
   if (!isOpen) return null;
 
-  return (
-    <div className="pdf-viewer-modal-overlay" onClick={onClose} style={customStyles.overlay}>
-      <div className="pdf-viewer-modal-container" onClick={(e) => e.stopPropagation()} style={customStyles.container}>
+  return createPortal(
+    <div
+      className="pdf-viewer-modal-overlay"
+      data-theme={theme}
+      onClick={onClose}
+      style={customStyles.overlay}
+    >
+      <div
+        className="pdf-viewer-modal-container"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pdf-viewer-title"
+        onClick={(e) => e.stopPropagation()}
+        style={customStyles.container}
+      >
         {/* Header */}
         <div className="pdf-viewer-modal-header" style={customStyles.header}>
           <div className="pdf-viewer-title-section">
-            <h3 className="pdf-viewer-title">{title}</h3>
-            <span className="pdf-viewer-device-badge">{viewerType === 'google' ? 'Mobile View' : 'Desktop View'}</span>
+            <h3 className="pdf-viewer-title" id="pdf-viewer-title">{title}</h3>
+            <span className="pdf-viewer-device-badge">
+              {viewerType === "mobile" ? "Mobile view" : "Built-in viewer"}
+            </span>
           </div>
           
           <div className="pdf-viewer-actions">
             {showPrint && (
               <button 
+                type="button"
                 className="pdf-viewer-btn pdf-viewer-print-btn" 
                 onClick={handlePrint} 
                 title="Print PDF"
@@ -169,6 +248,7 @@ export const PDFViewerModal = ({
             
             {showDownload && (
               <button 
+                type="button"
                 className="pdf-viewer-btn pdf-viewer-download-btn" 
                 onClick={handleDownload} 
                 title="Download PDF"
@@ -184,6 +264,7 @@ export const PDFViewerModal = ({
             )}
             
             <button 
+              type="button"
               className="pdf-viewer-btn pdf-viewer-close-btn" 
               onClick={onClose} 
               title="Close"
@@ -219,6 +300,7 @@ export const PDFViewerModal = ({
               style={{ opacity: isLoading ? 0 : 1 }}
             >
               <iframe
+                ref={viewerFrameRef}
                 src={viewerUrl}
                 title={title}
                 className="pdf-viewer-iframe"
@@ -235,6 +317,7 @@ export const PDFViewerModal = ({
             </object>
           ) : (
             <iframe
+              ref={viewerFrameRef}
               src={viewerUrl}
               title={title}
               className="pdf-viewer-iframe"
@@ -254,8 +337,14 @@ export const PDFViewerModal = ({
             </svg>
             Tip: Use Ctrl+P (Cmd+P on Mac) to print, or click the download button to save
           </span>
+          {actionMessage && (
+            <span className="pdf-viewer-action-message" role="status">
+              {actionMessage}
+            </span>
+          )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 };

@@ -533,7 +533,7 @@
 #Certification.certifications-section {
   isolation: isolate;
   min-height: 100vh;
-  padding: 1rem 0 5rem;
+  padding: calc(4.75rem + 1rem) 0 5rem;
   background:
     radial-gradient(ellipse at 88% 12%, hsl(var(--primary) / 0.08), transparent 36%),
     radial-gradient(ellipse at 10% 86%, hsl(192 91% 42% / 0.06), transparent 32%),
