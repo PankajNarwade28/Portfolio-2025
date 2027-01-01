@@ -291,30 +291,6 @@ export const PDFViewerModal = ({
             <div className="pdf-viewer-fallback">
               <p>PDF file is not available right now. Please try again in a moment.</p>
             </div>
-          ) : viewerType === 'mobile' ? (
-            <object
-              data={viewerUrl}
-              type="application/pdf"
-              className="pdf-viewer-iframe"
-              onLoad={() => setIsLoading(false)}
-              style={{ opacity: isLoading ? 0 : 1 }}
-            >
-              <iframe
-                ref={viewerFrameRef}
-                src={viewerUrl}
-                title={title}
-                className="pdf-viewer-iframe"
-                onLoad={() => setIsLoading(false)}
-                style={{ opacity: isLoading ? 0 : 1 }}
-              >
-                <div className="pdf-viewer-fallback">
-                  <p>Your browser doesn't support inline PDF viewing.</p>
-                  <button onClick={handleDownload} className="pdf-viewer-download-btn">
-                    Download PDF Instead
-                  </button>
-                </div>
-              </iframe>
-            </object>
           ) : (
             <iframe
               ref={viewerFrameRef}

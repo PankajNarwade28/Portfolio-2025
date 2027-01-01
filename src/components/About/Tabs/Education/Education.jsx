@@ -81,9 +81,9 @@ const EducationSection = () => {
               </div>
 
               <div className="card-content">
-                <h3 className="degree-title flex items-center gap-2">
+                <h3 className="degree-title">
                   {edu.degree}
-                  <span className="text-sm text-purple-400 font-medium">
+                  <span className="degree-field text-sm text-purple-400 font-medium">
                     • {edu.field_of_study}
                   </span>
                 </h3>
