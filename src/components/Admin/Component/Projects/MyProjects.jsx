@@ -4,6 +4,7 @@ import axios from "axios";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { toast } from "sonner";
 import { HiOutlineTrash, HiOutlinePencil } from "react-icons/hi";
+import { LoaderCircle } from "lucide-react";
 import Loading from "../LoadingEmpty/MyLoading";
 import Empty from "../LoadingEmpty/MyEmpty";
 
@@ -13,6 +14,7 @@ const MyProjects = () => {
   const [projects, setProjects] = useState([]);
   const [isFormVisible, setIsFormVisible] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [savingChanges, setSavingChanges] = useState(false);
   const [form, setForm] = useState({
     title: "",
     tech: "",
@@ -51,71 +53,59 @@ const MyProjects = () => {
 /* ================= SUBMIT ================= */
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSavingChanges(true);
+    try {
+      let finalImageUrl = form.thumbnail_url;
 
-    // 1. Start with the old URL (just in case they aren't uploading a new image)
-    let finalImageUrl = form.thumbnail_url; 
-    console.log("1. Starting URL:", finalImageUrl);
+      if (file) {
+        const safeFileName = file.name
+          .trim()
+          .replace(/\s+/g, "_")
+          .replace(/[^a-zA-Z0-9._-]/g, "");
+        const fd = new FormData();
+        fd.append("file", new File([file], safeFileName, { type: file.type }));
+        fd.append("folder", "project_images");
 
-    // 2. Check if a new file was selected
-    if (file) {
-      console.log("2. New file detected, starting upload...");
-      const safeFileName = file.name
-        .trim()
-        .replace(/\s+/g, "_")
-        .replace(/[^a-zA-Z0-9._-]/g, "");
+        try {
+          const upload = await axios.post(`${API_BASE}/api/upload/image`, fd);
+          const uploadedData = upload.data;
+          finalImageUrl =
+            typeof uploadedData === "object" && uploadedData.url
+              ? uploadedData.url
+              : uploadedData;
+        } catch (err) {
+          toast("Image upload failed!");
+          return;
+        }
+      }
 
-      const fd = new FormData();
-      fd.append("file", new File([file], safeFileName, { type: file.type }));
-      fd.append("folder", "project_images");
+      const payload = {
+        ...form,
+        thumbnail_url: finalImageUrl,
+        order_index: projects.length + 1,
+      };
 
       try {
-        const upload = await axios.post(`${API_BASE}/api/upload/image`, fd);
-        
-        // 3. Extract the new URL correctly
-        // (Handling both string and object responses just to be safe)
-        const uploadedData = upload.data;
-        if (typeof uploadedData === 'object' && uploadedData.url) {
-            finalImageUrl = uploadedData.url;
+        if (editingId) {
+          await axios.put(`${API_BASE}/api/projects/${editingId}`, payload);
+          toast("Project updated successfully!");
         } else {
-            finalImageUrl = uploadedData;
+          await axios.post(`${API_BASE}/api/projects`, payload);
+          toast("Project created successfully!");
         }
-        
-        console.log("3. New URL successfully grabbed:", finalImageUrl);
       } catch (err) {
-        toast("Image upload failed!");
-        return; 
+        toast("Something went wrong!");
+        return;
       }
-    } else {
-       console.log("2. No new file selected, keeping old URL.");
+
+      setForm({ title: "", tech: "", description: "", github_url: "", live_demo_url: "", thumbnail_url: "", category: "", status: "completed" });
+      setEditingId(null);
+      setFile(null);
+      setIsFormVisible(false);
+      await fetchProjects();
+    } finally {
+      setSavingChanges(false);
     }
-
-    // 4. Build the payload explicitly (DO NOT rely on form state here)
-    const payload = {
-      ...form,
-      thumbnail_url: finalImageUrl, // This guarantees the updated string is used
-      order_index: projects.length + 1,
-    };
-
-    console.log("4. FINAL PAYLOAD BEING SENT:", payload);
-
-    try {
-      if (editingId) {
-        await axios.put(`${API_BASE}/api/projects/${editingId}`, payload);
-        toast("Project updated successfully!");
-      } else {
-        await axios.post(`${API_BASE}/api/projects`, payload);
-        toast("Project created successfully!");
-      }
-    } catch (err) {
-      toast("Something went wrong!");
-    }
-
-    // ... reset states below
-    setForm({ title: "", tech: "", description: "", github_url: "", live_demo_url: "", thumbnail_url: "", category: "", status: "completed" });
-    setEditingId(null);
-    setFile(null);
-    setIsFormVisible(false);
-    fetchProjects();
   };
 
   /* ================= DELETE ================= */
@@ -311,8 +301,10 @@ const MyProjects = () => {
                 {editingId ? "Edit Project" : "Add New Project"}
               </h2>
               <button
+                type="button"
+                disabled={savingChanges}
                 onClick={() => setIsFormVisible(false)}
-                className="text-gray-400 hover:text-white transition-colors text-2xl font-bold"
+                className="text-gray-400 hover:text-white transition-colors text-2xl font-bold disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 &times;
               </button>
@@ -540,16 +532,27 @@ const MyProjects = () => {
               <div className="flex justify-end gap-3 pt-6 mt-4 border-t border-slate-700">
                 <button
                   type="button"
+                  disabled={savingChanges}
                   onClick={() => setIsFormVisible(false)}
-                  className="px-5 py-2.5 rounded bg-slate-700 hover:bg-slate-600 transition-colors font-medium"
+                  className="px-5 py-2.5 rounded bg-slate-700 hover:bg-slate-600 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded bg-purple-600 hover:bg-purple-500 transition-colors font-medium shadow-lg shadow-purple-900/20"
+                  disabled={savingChanges}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-purple-600 hover:bg-purple-500 transition-colors font-medium shadow-lg shadow-purple-900/20 disabled:opacity-70 disabled:cursor-wait"
                 >
-                  {editingId ? "Update Project" : "Save Project"}
+                  {savingChanges ? (
+                    <>
+                      <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      Saving changes...
+                    </>
+                  ) : editingId ? (
+                    "Update Project"
+                  ) : (
+                    "Save Project"
+                  )}
                 </button>
               </div>
             </form>

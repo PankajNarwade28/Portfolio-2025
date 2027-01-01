@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
 import { HiOutlineTrash, HiOutlinePencil } from "react-icons/hi";
+import { LoaderCircle } from "lucide-react";
 import Loading from "../LoadingEmpty/MyLoading";
 import Empty from "../LoadingEmpty/MyEmpty";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd"; 
@@ -13,6 +14,7 @@ const MyCertificates = () => {
   const [isFormVisible, setIsFormVisible] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [savingChanges, setSavingChanges] = useState(false);
 
   const [form, setForm] = useState({
     title: "",
@@ -50,86 +52,81 @@ const MyCertificates = () => {
   /* ================= SUBMIT ================= */
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSavingChanges(true);
+    try {
+      let imageUrl = form.image;
 
-    // Default to existing image if no new file is selected
-    let imageUrl = form.image;
+      if (file) {
+        const fd = new FormData();
+        fd.append("file", file);
+        fd.append("folder", "certificates");
 
-    /* ================= IMAGE UPLOAD ================= */
-    if (file) {
-      const fd = new FormData();
-      fd.append("file", file);
-      fd.append("folder", "certificates");
+        try {
+          const upload = await axios.post(`${API_BASE}/api/upload/image`, fd);
+          imageUrl = upload.data.url;
+        } catch (err) {
+          toast("Image upload failed!");
+          return;
+        }
+      }
+
+      const payload = {
+        ...form,
+        image: imageUrl,
+        skills: form.skills ? form.skills.split(",").map((s) => s.trim()) : [],
+      };
 
       try {
-        // Ensure you have this global route in your backend,
-        // or update it to match your specific image upload route.
-        const upload = await axios.post(`${API_BASE}/api/upload/image`, fd);
-        imageUrl = upload.data.url;
+        let res;
+
+        if (editingId) {
+          res = await axios.put(
+            `${API_BASE}/api/certificates/${editingId}`,
+            payload,
+          );
+          toast("Updated successfully!");
+        } else {
+          res = await axios.post(`${API_BASE}/api/certificates`, payload);
+          toast("Created successfully!");
+        }
+
+        const certId = editingId || res.data.id;
+
+        if (pdfFile) {
+          const fd = new FormData();
+          fd.append("file", pdfFile);
+          await axios.put(
+            `${API_BASE}/api/certificates/${certId}/upload-pdf`,
+            fd,
+          );
+          toast("PDF uploaded ✅");
+        }
       } catch (err) {
-        toast("Image upload failed!");
+        console.error(err);
+        toast("Error saving data");
         return;
       }
+
+      setForm({
+        title: "",
+        issuer: "",
+        date: "",
+        pdf_link: "",
+        credential_id: "",
+        skills: "",
+        image: "",
+        status: "Verified",
+        type: "certification",
+      });
+
+      setEditingId(null);
+      setFile(null);
+      setPdfFile(null);
+      setIsFormVisible(false);
+      await fetchCertificates();
+    } finally {
+      setSavingChanges(false);
     }
-
-    const payload = {
-      ...form,
-      image: imageUrl, // Uses the new URL, or keeps the existing one
-      skills: form.skills ? form.skills.split(",").map((s) => s.trim()) : [],
-    };
-
-    try {
-      let res;
-
-      /* ================= CREATE / UPDATE ================= */
-      if (editingId) {
-        res = await axios.put(
-          `${API_BASE}/api/certificates/${editingId}`,
-          payload,
-        );
-        toast("Updated successfully!");
-      } else {
-        res = await axios.post(`${API_BASE}/api/certificates`, payload);
-        toast("Created successfully!");
-      }
-
-      const certId = editingId || res.data.id;
-
-      
-      /* ================= PDF UPLOAD ================= */
-      if (pdfFile) {
-        const fd = new FormData();
-        fd.append("file", pdfFile);
-
-        // CHANGE axios.post to axios.put here 👇
-        await axios.put(
-          `${API_BASE}/api/certificates/${certId}/upload-pdf`,
-          fd
-        );
-        toast("PDF uploaded ✅");
-      }
-    } catch (err) {
-      console.error(err);
-      toast("Error saving data");
-    }
-
-    /* ================= RESET ================= */
-    setForm({
-      title: "",
-      issuer: "",
-      date: "",
-      pdf_link: "",
-      credential_id: "",
-      skills: "",
-      image: "",
-      status: "Verified",
-      type: "certification",
-    });
-
-    setEditingId(null);
-    setFile(null);
-    setPdfFile(null);
-    setIsFormVisible(false);
-    fetchCertificates();
   };
 
   /* ================= DELETE ================= */
@@ -481,16 +478,25 @@ const MyCertificates = () => {
             <div className="flex justify-end gap-3 mt-8 pt-4 border-t border-slate-700">
               <button
                 type="button"
+                disabled={savingChanges}
                 onClick={() => setIsFormVisible(false)}
-                className="bg-gray-600 hover:bg-gray-500 transition px-5 py-2 rounded font-medium"
+                className="bg-gray-600 hover:bg-gray-500 transition px-5 py-2 rounded font-medium disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="bg-purple-600 hover:bg-purple-500 transition px-5 py-2 rounded font-medium"
+                disabled={savingChanges}
+                className="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-500 transition px-5 py-2 rounded font-medium disabled:opacity-70 disabled:cursor-wait"
               >
-                Save
+                {savingChanges ? (
+                  <>
+                    <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    Saving changes...
+                  </>
+                ) : (
+                  "Save"
+                )}
               </button>
             </div>
           </form>
