@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { HiOutlineSparkles } from "react-icons/hi";
-import axios from "axios";
+import axios from "../../../../api/axiosInstance";
 import { toast } from "sonner";
 import "./MyAboutMe.css";
 import Loading from "../LoadingEmpty/MyLoading";

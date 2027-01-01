@@ -1,4 +1,3 @@
-// api.js
 import axios from "axios";
 
 const api = axios.create({
@@ -8,7 +7,7 @@ const api = axios.create({
 // 🔹 Request interceptor: attach token automatically
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem("authToken");
+    const token = window.localStorage.getItem("authToken");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -23,7 +22,7 @@ api.interceptors.response.use(
   (error) => {
     if (error.response && (error.response.status === 401 || error.response.status === 403)) {
       // Clear token and redirect
-      localStorage.removeItem("authToken");
+      window.localStorage.removeItem("authToken");
       window.location.href = "/";
     }
     return Promise.reject(error);

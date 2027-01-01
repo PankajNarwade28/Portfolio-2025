@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import axios from "axios";
+import axios from "../../../../api/axiosInstance";
 import Loading from "../LoadingEmpty/MyLoading";
 import Empty from "../LoadingEmpty/MyEmpty";
 const API_BASE = process.env.REACT_APP_API_URL;

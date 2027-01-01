@@ -11,7 +11,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
-import axios from "axios";
+import axios from "../../../../api/axiosInstance";
 import Loading from "../LoadingEmpty/MyLoading";
 import Empty from "../LoadingEmpty/MyEmpty";
 import { toast } from "sonner";
